@@ -266,6 +266,54 @@ def summarize_video_gemini(video: dict) -> dict:
         return None
 
 
+# ── Network feed (Bluesky) ──────────────────────────────────────────────────────
+# Nitter (free X mirrors) died in September 2026 and X's own embed endpoint answers 429
+# after one call, so the feed now comes from news outlets on Bluesky: a free public API,
+# no key, reachable from GitHub Actions. Posts keep the tweet shape the code below reads.
+BLUESKY_ACCOUNTS = [
+    "reuters.com", "bloomberg.com", "cnbc.com", "wsj.com", "financialtimes.com",
+    "apnews.com", "financialjuice.bsky.social", "unusualwhales.bsky.social", "axios.com",
+]
+
+
+def fetch_bluesky_feeds(accounts: list = BLUESKY_ACCOUNTS, hours: int = 24) -> list:
+    import urllib.parse
+    from datetime import timedelta
+
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
+    out = []
+    for actor in accounts:
+        url = ("https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?"
+               + urllib.parse.urlencode({"actor": actor, "limit": 50, "filter": "posts_no_replies"}))
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            feed = json.loads(urllib.request.urlopen(req, timeout=20).read())
+        except Exception as e:  # noqa: BLE001 - one dead outlet must not stop the build
+            print(f"  ⚠ bluesky {actor}: {e}")
+            continue
+        for item in feed.get("feed", []):
+            if item.get("reason"):                       # a repost
+                continue
+            post, rec = item["post"], item["post"].get("record", {})
+            created = datetime.fromisoformat(rec.get("createdAt", "1970-01-01T00:00:00Z").replace("Z", "+00:00"))
+            if created < cutoff:
+                continue
+            ext = (post.get("embed") or {}).get("external") or {}
+            body = " ".join(x for x in (rec.get("text", ""), ext.get("title", "")) if x).strip()
+            if not body:
+                continue
+            rkey = post["uri"].rsplit("/", 1)[-1]
+            out.append({
+                "handle": post["author"].get("displayName") or actor,
+                "body": body[:400],
+                "url": ext.get("uri") or f"https://bsky.app/profile/{actor}/post/{rkey}",
+                "published_at": created.isoformat(),
+                "relative_time": _relative_time(created.isoformat()),
+            })
+    print(f"  ✓ Bluesky: {len(out)} פוסטים מ-{len(accounts)} מקורות")
+    return out
+
+
 # ── Tweet synthesis ─────────────────────────────────────────────────────────────
 
 def synthesize_tweets(tweets: list) -> dict:
@@ -279,7 +327,7 @@ def synthesize_tweets(tweets: list) -> dict:
         body = _clean_tweet_text(t.get("body", ""))
         s = classify_sentiment(body)
         sent[s] += 1
-        for tk in set(_all_tickers(body)):
+        for tk in set(_all_tickers(body)) - {"$MACRO"}:   # a FinancialJuice tag, not a stock
             tickers[tk] += 1
         score = _importance_score(body, False, bool(_extract_ticker(body)), _handle_authority(t.get("handle", "")))
         ranked.append((score, {
@@ -288,12 +336,27 @@ def synthesize_tweets(tweets: list) -> dict:
             "time": t.get("relative_time", "") or (_relative_time(t["published_at"]) if t.get("published_at") else ""),
         }))
     ranked.sort(key=lambda x: x[0], reverse=True)
+    # Diversity (owner, 2026-12-09: "too much on one company"): at most one top post per
+    # company and two per outlet.
+    top, per_company, per_source = [], set(), {}
+    for _, t in ranked:
+        company = _extract_ticker(t["text"])
+        if company and company in per_company:
+            continue
+        if per_source.get(t["handle"], 0) >= 2:
+            continue
+        if company:
+            per_company.add(company)
+        per_source[t["handle"]] = per_source.get(t["handle"], 0) + 1
+        top.append(t)
+        if len(top) >= 8:
+            break
     pct = lambda n: round(n / total * 100) if total else 0
     return {
         "total": total,
         "sentiment": {k: {"count": v, "pct": pct(v)} for k, v in sent.items()},
         "top_tickers": tickers.most_common(8),
-        "top_tweets": [t for _, t in ranked[:8]],
+        "top_tweets": top,
     }
 
 
@@ -541,7 +604,7 @@ def main():
 
     # 2. Tweet synthesis
     print("\n[ 2 ] ציוצים משמעותיים ב-X")
-    tweets = fetch_twitter_feeds(TWITTER_HANDLES)
+    tweets = fetch_bluesky_feeds()
     x_syn = synthesize_tweets(tweets)
     print(f"  ✓ {x_syn['total']} ציוצים · סנטימנט {x_syn['sentiment']['bullish']['pct']}%/"
           f"{x_syn['sentiment']['bearish']['pct']}% שורי/דובי")

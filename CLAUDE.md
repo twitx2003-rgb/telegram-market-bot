@@ -43,13 +43,13 @@ Tweet synthesis is always free (rule-based). Set secrets at **Settings → Secre
 2. `fetch_channel_videos(channel_id)` — latest uploads via the channel RSS feed (no API key).
 3. `fetch_transcript(video_id)` — via `youtube-transcript-api`. **Caveat:** YouTube sometimes blocks transcript fetches from datacenter IPs / videos may lack captions → falls back to the video title + description (an in-page note is shown when this happens).
 4. `summarize_video_*` — free extractive or Claude.
-5. `fetch_twitter_feeds()` + `synthesize_tweets()` — reused from the library.
+5. `fetch_bluesky_feeds()` (news outlets on Bluesky: free public API; Nitter died in Sept 2026) + `synthesize_tweets()` (one top post per company, two per outlet).
 6. Consensus = intersection of video tickers and top tweet tickers.
 7. Video summaries are cached by `video_id` in `docs/learn.json` (a video is summarized once, persists across 30-min builds).
 
 ## Edit the Channel / Handles
 - YouTube channel: edit `learn_config.json` (`handle` or `fallback_channel_id`).
-- Twitter handles: `TWITTER_HANDLES` in `news_dashboard.py`.
+- Feed accounts: `BLUESKY_ACCOUNTS` in `learn_agent.py`.
 
 ## Workflow
 
