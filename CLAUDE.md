@@ -63,3 +63,13 @@ Open the GitHub Pages URL in Chrome/Safari; "Add to Home Screen". Works offline 
 ## Do Not Commit
 - Any file containing API keys or credentials in plaintext.
 - `.bat` files with hardcoded passwords.
+
+## Cloud sessions (claude.ai/code, the phone)
+
+The owner often works from the phone, without the PC (2026-12-10). In such a session:
+- It is a Linux sandbox: `python -m pip install -r requirements.txt`, then check with
+  `python -c "import learn_agent"`; a full build needs the network and is what the workflow does.
+- No secrets there (GEMINI/ANTHROPIC keys): never ask for them.
+- Work on a branch and push it / open a pull request (or push to master when the owner says
+  so); a push to master rebuilds the site.
+- Talk to the owner in short, plain Hebrew; he reads on a phone.
