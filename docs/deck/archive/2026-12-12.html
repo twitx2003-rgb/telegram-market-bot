@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101214">
+<title>וול סטריט · המצגת היומית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Design concept: "Broadsheet Stories" - the morning paper cut into phone stories.
+   Bloomberg-ink stage, one warm amber accent, oversized Hebrew serif headlines,
+   colour only on data (green / red / gold). Signature: staggered line rise + the
+   horizon track that walks from "now" to "far". */
+:root {
+  --bg: #101214; --stage: #16191c; --card: #1d2024; --surface: #0b0d0f;
+  --border: rgba(255,255,255,.09); --accent: #e0a35a; --accent-soft: rgba(224,163,90,.14);
+  --white: #f4f1ea; --text: #b9b4ab; --muted: #7a756d;
+  --green: #34d399; --red: #f87171; --gold: #fbbf24;
+  --serif: "Frank Ruhl Libre", "David", serif;
+  --sans: "Assistant", "Segoe UI", sans-serif;
+  --num: "Inter", "Segoe UI", sans-serif;
+  --pad: clamp(20px, 5.5vw, 34px);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans);
+  -webkit-font-smoothing: antialiased; overflow: hidden; overscroll-behavior: none; }
+[hidden] { display: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.num { font-family: var(--num); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+
+/* ── Stage: full screen on phones, a tall "phone" column on desktop ── */
+.deck { position: relative; height: 100dvh; max-width: 540px; margin-inline: auto; background: var(--stage);
+  overflow: hidden; isolation: isolate; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.deck::before { /* film grain */
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (min-width: 720px) {
+  body { display: grid; place-items: center; background:
+    radial-gradient(900px 600px at 70% 10%, rgba(224,163,90,.07), transparent 60%), var(--bg); }
+  .deck { height: min(94dvh, 960px); width: min(540px, 94vw); border-radius: 22px;
+    border: 1px solid var(--border); box-shadow: 0 40px 120px rgba(0,0,0,.55); }
+}
+
+/* ── Top chrome: progress segments + header ── */
+.chrome { position: absolute; inset: 0 0 auto 0; z-index: 10; padding: max(10px, env(safe-area-inset-top)) 12px 0;
+  background: linear-gradient(var(--stage) 55%, transparent); }
+.bars { display: flex; gap: 4px; direction: rtl; }
+.bar { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.16); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--white); border-radius: inherit; }
+.bar.done i { width: 100%; }
+.head { display: flex; align-items: center; gap: 10px; padding: 12px 4px 14px; }
+.brand { font-family: var(--serif); font-weight: 900; color: var(--white); font-size: 1.05rem; letter-spacing: -.01em; }
+.brand small { font-family: var(--sans); font-weight: 600; font-size: .72rem; color: var(--muted); margin-inline-start: 8px; letter-spacing: .02em; }
+.head .sp { flex: 1; }
+.icon-btn { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 999px; color: var(--white);
+  background: rgba(255,255,255,.06); border: 1px solid var(--border); transition: background .2s; }
+.icon-btn:hover, .icon-btn:focus-visible { background: rgba(255,255,255,.13); outline: none; }
+.icon-btn svg { width: 16px; height: 16px; }
+.pause-flag { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 64px); inset-inline: 0; margin-inline: auto;
+  width: max-content; z-index: 11; font-size: .72rem; font-weight: 700; letter-spacing: .14em; color: var(--white);
+  background: rgba(0,0,0,.55); padding: 5px 12px; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.deck.paused .pause-flag { opacity: 1; }
+
+/* ── Slides ── */
+.slides { position: absolute; inset: 0; }
+.slide { position: absolute; inset: 0; display: flex; flex-direction: column;
+  padding: calc(max(10px, env(safe-area-inset-top)) + 78px) var(--pad) calc(max(18px, env(safe-area-inset-bottom)) + 46px);
+  overflow-y: auto; scrollbar-width: none; visibility: hidden; opacity: 0;
+  transform: translateX(-28px); transition: opacity .45s var(--ease), transform .55s var(--ease), visibility 0s .55s; }
+.slide::-webkit-scrollbar { display: none; }
+.slide.before { transform: translateX(28px); }
+.slide.on { visibility: visible; opacity: 1; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.slide > * { flex-shrink: 0; }
+/* centre short slides, still scroll long ones (auto margins never push content off the top) */
+.slide:not(.cover) > :first-child { margin-top: auto; }
+.slide:not(.cover) > :last-child { margin-bottom: auto; }
+.rv { opacity: 0; transform: translateY(14px); }
+.slide.on .rv { animation: rise .7s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 85ms + 120ms); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+.kicker { font-size: .7rem; font-weight: 700; letter-spacing: .2em; color: var(--accent); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px; }
+.kicker::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to left, transparent, var(--border)); }
+.kicker b { color: var(--muted); font-weight: 700; letter-spacing: .08em; }
+.title { font-family: var(--serif); font-weight: 900; color: var(--white); line-height: 1.08;
+  font-size: clamp(1.75rem, 7.4vw, 2.45rem); letter-spacing: -.01em; text-wrap: balance; }
+.dek { margin-top: 14px; font-size: clamp(1rem, 4.1vw, 1.12rem); line-height: 1.62; color: var(--text); }
+.rule { height: 2px; background: var(--white); opacity: .85; margin: 18px 0 16px; width: 48px; }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.chip { font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+  color: var(--white); background: rgba(255,255,255,.04); }
+.chip.t { font-family: var(--num); letter-spacing: .03em; direction: ltr; }
+.chip.up, .sig-bull { color: var(--green); border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.08); }
+.chip.down, .sig-bear { color: var(--red); border-color: rgba(248,113,113,.35); background: rgba(248,113,113,.08); }
+.chip.warn, .sig-neutral { color: var(--gold); border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.08); }
+
+/* ── Cover ── */
+.cover { justify-content: flex-end; background:
+  radial-gradient(120% 70% at 85% 0%, rgba(224,163,90,.16), transparent 60%),
+  radial-gradient(90% 50% at 0% 100%, rgba(224,163,90,.06), transparent 70%); }
+.cover .date { font-family: var(--serif); font-weight: 700; color: var(--muted); font-size: 1rem; }
+.cover .mast { font-family: var(--serif); font-weight: 900; color: var(--white); font-size: clamp(2.7rem, 13vw, 4.1rem);
+  line-height: .95; letter-spacing: -.02em; margin: 6px 0 4px; }
+.cover .mast-line { height: 2px; background: var(--white); margin: 14px 0 20px; transform-origin: right; transform: scaleX(0); }
+.slide.on .mast-line { animation: draw 1s var(--ease) .25s forwards; }
+@keyframes draw { to { transform: scaleX(1); } }
+.cover .headline { font-family: var(--serif); font-weight: 700; color: var(--white); font-size: clamp(1.35rem, 5.8vw, 1.8rem); line-height: 1.25; }
+.gauge { display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 14px 16px; border-radius: 12px;
+  background: rgba(0,0,0,.25); border: 1px solid var(--border); }
+.gauge svg { width: 96px; height: 56px; flex-shrink: 0; overflow: visible; }
+.gauge .needle { transform-origin: 50px 50px; transform: rotate(-90deg); transition: transform 1.4s var(--ease) .5s; }
+.gauge .lbl { font-weight: 700; color: var(--white); font-size: .98rem; }
+.gauge .mood-why { font-size: .85rem; color: var(--text); line-height: 1.45; margin-top: 3px; }
+.cover .meta { margin-top: 18px; font-size: .78rem; color: var(--muted); font-weight: 600; letter-spacing: .03em; }
+
+/* ── Market board ── */
+.board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 14px 12px; position: relative; overflow: hidden; }
+.tile::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; background: var(--muted); }
+.tile.up::after { background: var(--green); } .tile.down::after { background: var(--red); }
+.tile .n { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.tile .v { font-family: var(--num); font-weight: 800; color: var(--white); font-size: 1.22rem; margin-top: 4px; direction: ltr; text-align: right; letter-spacing: -.02em; }
+.tile .c { font-family: var(--num); font-weight: 700; font-size: .85rem; direction: ltr; text-align: right; margin-top: 2px; color: var(--muted); }
+.tile.up .c { color: var(--green); } .tile.down .c { color: var(--red); }
+.sub { font-size: .7rem; font-weight: 700; letter-spacing: .2em; color: var(--muted); margin: 22px 0 0; }
+
+/* ── Event ── */
+.ev-num { font-family: var(--num); font-weight: 800; font-size: clamp(4rem, 22vw, 6.5rem); line-height: .8; color: transparent;
+  -webkit-text-stroke: 1px rgba(224,163,90,.5); margin-bottom: 14px; direction: ltr; text-align: right; }
+.why { margin-top: 20px; padding: 16px 16px 16px 14px; border-inline-start: 3px solid var(--accent); background: var(--accent-soft);
+  border-radius: 4px 10px 10px 4px; }
+.why h4 { font-size: .7rem; font-weight: 700; letter-spacing: .2em; color: var(--accent); margin-bottom: 6px; }
+.why p { color: var(--white); font-size: 1rem; line-height: 1.55; }
+
+/* ── Movers ── */
+.movers { margin-top: 16px; }
+.mover { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.mover:last-child { border-bottom: 0; }
+.mover .tk { grid-row: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 74px;
+  border-radius: 10px; padding: 8px; background: var(--card); border: 1px solid var(--border); }
+.mover .tk b { font-family: var(--num); color: var(--white); font-weight: 800; font-size: .95rem; letter-spacing: .02em; }
+.mover .tk span { font-family: var(--num); font-weight: 700; font-size: .82rem; direction: ltr; }
+.mover.up .tk span { color: var(--green); } .mover.down .tk span { color: var(--red); }
+.mover p { font-size: .95rem; line-height: 1.5; color: var(--text); align-self: center; }
+
+/* ── Horizon (signature) ── */
+.track { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 4px 0 22px; padding-top: 14px; }
+.track::before { content: ""; position: absolute; top: 19px; inset-inline: 12px; height: 2px;
+  background: repeating-linear-gradient(to left, var(--muted) 0 6px, transparent 6px 12px); opacity: .6; }
+.stop { position: relative; text-align: center; font-size: .72rem; font-weight: 700; color: var(--muted); padding-top: 18px; }
+.stop::before { content: ""; position: absolute; top: 0; inset-inline: 0; margin-inline: auto; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--stage); border: 2px solid var(--muted); }
+.stop small { display: block; font-weight: 600; font-size: .66rem; margin-top: 2px; opacity: .8; }
+.stop.here { color: var(--accent); }
+.stop.here::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft); }
+.slide.on .stop.here::before { animation: pulse 2.2s ease-in-out infinite 1s; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 11px rgba(224,163,90,0); } }
+.theme { padding: 16px 0; border-top: 1px solid var(--border); }
+.theme h3 { font-family: var(--serif); font-weight: 700; color: var(--white); font-size: 1.28rem; line-height: 1.25; display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+.theme h3 .chip { flex-shrink: 0; margin-top: 4px; }
+.theme p { margin-top: 8px; font-size: .98rem; line-height: 1.6; }
+.theme .watch { margin-top: 10px; font-size: .86rem; color: var(--white); display: flex; gap: 8px; }
+.theme .watch::before { content: "◉"; color: var(--accent); font-size: .7rem; margin-top: 3px; }
+
+/* ── Calendar ── */
+.cal { margin-top: 14px; }
+.cal-row { display: grid; grid-template-columns: 62px 1fr; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.cal-row:last-child { border-bottom: 0; }
+.cal-date { text-align: center; border-radius: 10px; background: var(--card); border: 1px solid var(--border); padding: 7px 4px; align-self: start; }
+.cal-date b { display: block; font-family: var(--num); font-weight: 800; color: var(--white); font-size: 1.05rem; }
+.cal-date span { font-size: .68rem; font-weight: 700; color: var(--muted); }
+.cal-row.high .cal-date { border-color: rgba(224,163,90,.55); }
+.cal-row h4 { color: var(--white); font-size: 1rem; font-weight: 700; line-height: 1.35; }
+.cal-row p { font-size: .88rem; line-height: 1.5; margin-top: 3px; }
+
+/* ── Risks vs opportunities ── */
+.duel { display: grid; gap: 12px; margin-top: 16px; }
+.side { border-radius: 12px; padding: 14px 16px; background: var(--card); border: 1px solid var(--border); }
+.side h4 { font-size: .72rem; font-weight: 700; letter-spacing: .2em; margin-bottom: 4px; }
+.side.risk h4 { color: var(--red); } .side.opp h4 { color: var(--green); }
+.side li { list-style: none; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.side li:last-child { border-bottom: 0; padding-bottom: 2px; }
+.side li b { color: var(--white); font-weight: 700; display: block; font-size: .98rem; }
+.side li span { font-size: .88rem; line-height: 1.5; }
+
+/* ── End ── */
+.end { justify-content: center; background: radial-gradient(100% 60% at 50% 100%, rgba(224,163,90,.12), transparent 65%); }
+.end .quote { font-family: var(--serif); font-weight: 700; color: var(--white); font-size: clamp(1.45rem, 6.4vw, 1.95rem); line-height: 1.3;
+  position: relative; padding-top: 34px; }
+.end .quote::before { content: "”"; position: absolute; top: -18px; inset-inline-start: -4px; font-size: 5rem; color: var(--accent); line-height: 1; }
+.actions { display: flex; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+.btn { padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: .95rem; border: 1px solid var(--border); color: var(--white);
+  background: rgba(255,255,255,.05); transition: transform .2s var(--ease), background .2s; }
+.btn.primary { background: var(--white); color: #15171a; border-color: var(--white); }
+.btn:hover { transform: translateY(-2px); }
+.archive { margin-top: 26px; }
+.archive .sub { margin-bottom: 8px; }
+.archive a { display: inline-block; margin: 0 0 6px 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+  color: var(--text); text-decoration: none; font-family: var(--num); font-size: .8rem; font-weight: 600; }
+.archive a:hover { color: var(--accent); border-color: var(--accent); }
+.disclaimer { margin-top: 26px; font-size: .72rem; color: var(--muted); line-height: 1.5; }
+
+/* ── Bottom: counter + nav hint ── */
+.foot { position: absolute; inset: auto 0 0 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  padding: 10px var(--pad) max(14px, env(safe-area-inset-bottom)); pointer-events: none;
+  background: linear-gradient(transparent, var(--stage) 60%); font-size: .74rem; font-weight: 700; color: var(--muted); }
+.foot .count { font-family: var(--num); direction: ltr; }
+.foot .nav { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+.foot .nav .icon-btn { width: 34px; height: 34px; }
+
+/* ── First-run hint ── */
+.hint { position: absolute; inset: 0; z-index: 30; display: grid; grid-template-columns: 30% 70%; background: rgba(8,9,10,.82);
+  backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.hint.show { opacity: 1; pointer-events: auto; }
+.hint div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--white);
+  text-align: center; padding: 12px; font-weight: 700; font-size: .95rem; }
+.hint div + div { border-inline-start: 1px dashed rgba(255,255,255,.25); }
+.hint small { display: block; color: var(--text); font-weight: 600; font-size: .8rem; }
+.hint .ring { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--accent); animation: tap 1.4s ease-in-out infinite; }
+@keyframes tap { 50% { transform: scale(.8); opacity: .5; } }
+.hint .hint-more { position: absolute; bottom: calc(12% + 62px); inset-inline: 0; text-align: center; color: var(--text); font-size: .82rem; font-weight: 600; padding: 0 20px; }
+.hint .close { position: absolute; bottom: 12%; inset-inline: 0; margin-inline: auto; width: max-content; }
+
+/* ── Slide index menu ── */
+.menu { position: absolute; inset: 0; z-index: 40; background: rgba(12,13,15,.97); padding: calc(max(14px, env(safe-area-inset-top)) + 10px) var(--pad) 24px;
+  overflow-y: auto; transform: translateY(100%); transition: transform .45s var(--ease); }
+.menu.open { transform: none; }
+.menu-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.menu-head h2 { font-family: var(--serif); font-weight: 900; color: var(--white); font-size: 1.5rem; }
+.menu ol { list-style: none; counter-reset: s; }
+.menu li button { width: 100%; text-align: start; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 12px 6px;
+  border-bottom: 1px solid var(--border); border-radius: 6px; }
+.menu li button:hover, .menu li button:focus-visible { background: rgba(255,255,255,.05); outline: none; }
+.menu li button .i { font-family: var(--num); color: var(--muted); font-weight: 700; padding-top: 2px; }
+.menu li button .k { display: block; font-size: .66rem; letter-spacing: .16em; font-weight: 700; color: var(--accent); }
+.menu li button .t { display: block; font-family: var(--serif); font-weight: 700; color: var(--white); font-size: 1.02rem; line-height: 1.3; margin-top: 2px; }
+.menu li.cur button { background: var(--accent-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-roledescription="מצגת" aria-label="המצגת היומית של וול סטריט">
+  <div class="slides" id="slides"></div>
+
+  <header class="chrome">
+    <div class="bars" id="bars"></div>
+    <div class="head">
+      <div class="brand">וול סטריט<small id="hdate"></small></div>
+      <span class="sp"></span>
+      <button class="icon-btn" id="btnPause" aria-label="עצור / המשך">
+        <svg id="icoPause" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+        <svg id="icoPlay" viewBox="0 0 16 16" fill="currentColor" hidden><path d="M12.5 8 4 13.2V2.8z"/></svg>
+      </button>
+      <button class="icon-btn" id="btnMenu" aria-label="כל השקפים">
+        <svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="1.8" rx=".9"/><rect x="2" y="7.1" width="12" height="1.8" rx=".9"/><rect x="2" y="11.2" width="8" height="1.8" rx=".9"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="pause-flag">מושהה</div>
+
+  <footer class="foot">
+    <span id="footLabel"></span>
+    <span class="nav">
+      <button class="icon-btn" id="btnPrev" aria-label="הקודם"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button>
+      <span class="count" id="count"></span>
+      <button class="icon-btn" id="btnNext" aria-label="הבא"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
+    </span>
+  </footer>
+
+  <div class="hint" id="hint" role="dialog" aria-label="איך מדפדפים">
+    <div><span class="ring"></span>חזרה<small>הקשה בצד ימין</small></div>
+    <div><span class="ring"></span>הבא<small>הקשה בכל מקום אחר · או החלקה</small></div>
+    <p class="hint-more">לחיצה ארוכה עוצרת · כפתור התפריט מציג את כל השקפים</p>
+    <button class="btn primary close" id="hintClose">הבנתי, יוצאים לדרך</button>
+  </div>
+
+  <nav class="menu" id="menu" aria-label="כל השקפים">
+    <div class="menu-head"><h2>בתוכנית היום</h2>
+      <button class="icon-btn" id="menuClose" aria-label="סגור"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    </div>
+    <ol id="menuList"></ol>
+  </nav>
+</main>
+
+<script id="deck-data" type="application/json">{"headline": "הפד מעלה ריבית, הנפט צונח: שבוע אדום בוול סטריט", "dek": "העלאת ריבית שנייה השנה וחשש ממימון הבינה המלאכותית הפילו את השווקים. צניחת הנפט וזינוק השבבים ביום שישי ריככו את הנזק.", "mood": {"label": "פחד מתון", "score": 35, "why": "הפד מקשיח, והשקעות הבינה המלאכותית בסימן שאלה. נפט זול יותר הוא נקודת האור היחידה."}, "market_summary": "S\u0026P 500 עלה 0.3% ביום שישי בזכות זינוק של 4.2% בשבבים, אך סיים שבוע בירידה של 3.2%.", "market_us": [{"name": "S\u0026P 500", "value": "7,066", "change": "+0.28%", "direction": "up"}, {"name": "Nasdaq", "value": "23,588", "change": "+1.09%", "direction": "up"}, {"name": "Dow Jones", "value": "48,994", "change": "-0.31%", "direction": "down"}, {"name": "Russell 2000", "value": "2,646", "change": "-0.26%", "direction": "down"}], "commodities": [{"name": "נפט ברנט", "value": "$84.77", "change": "-6.0%", "direction": "down"}, {"name": "זהב", "value": "$3,743", "change": "0.0%", "direction": "flat"}, {"name": "ביטקוין", "value": "$46,500", "change": "-0.8%", "direction": "down"}, {"name": "תשואת אג\"ח 10 שנים", "value": "4.88%", "change": "-0.05", "direction": "down"}], "events": [{"title": "הפד של וורש מעלה ריבית בפעם השנייה השנה", "summary": "הפד העלה את הריבית ב-0.25% לטווח של 4.00%–4.25%, פה אחד. הוא גם רמז על שתי העלאות נוספות ב-2027. האינפלציה השנתית בנובמבר נשארה 3.7%.", "why": "ריבית עולה פוגעת במכפילים הגבוהים. החמישי השחור (S\u0026P 500 ירד 2.9%) הראה שהשוק לא היה מוכן להקשחה הזאת.", "tag": "הפד", "impact": "high", "tickers": []}, {"title": "אזהרת אנבידיה מציתה פחד ממימון הבינה המלאכותית", "summary": "בדוח הרבעוני הזהירה אנבידיה ממחסור במימון אצל ספקיות הענן החדשות (\"ניאו-קלאוד\"). ביום חמישי מדד השבבים צנח 4.7%, וביום שישי התאושש ב-4.2%. ברודקום זינקה 8.7% אחרי הכנסות בינה מלאכותית של 22.3 מיליארד דולר.", "why": "הביקוש קיים, אבל המימון הוא צוואר הבקבוק. ספקיות ממונפות כמו CoreWeave הן החוליה החלשה בשרשרת.", "tag": "טכנולוגיה", "impact": "high", "tickers": ["NVDA", "AVGO", "CRWV"]}, {"title": "ברנט צונח 6% לשפל של ארבעה חודשים", "summary": "ברנט ירד ל-84.77 דולר, ירידה שבועית של 7.5%. הסיבות: בית הנבחרים הצביע 213–208 להגבלת המעורבות האמריקאית במלחמה באיראן, ויצוא הנפט מהמפרץ חוזר לרמות שלפני המלחמה.", "why": "נפט זול מקל על האינפלציה, ואולי יאפשר לפד לעצור. החברות שמרוויחות הן חברות התעופה, והמפסידות הן חברות האנרגיה.", "tag": "אנרגיה", "impact": "high", "tickers": ["XOM", "UAL"]}, {"title": "טראמפ מנע השבתת ממשל וטס לפסגת G20", "summary": "טראמפ חתם על תקציב ביניים עד 19 במרץ. בפסגת G20 בשבוע הבא הוא צפוי לחתום על הסכם סחר עם וייטנאם ולסעוד עם שי. וושינגטון מנמיכה ציפיות להסכמות עם סין.", "why": "סיכון ההשבתה נדחה לרבעון הראשון. הודעה מפתיעה מצד סין, לטובה או לרעה, עלולה להזיז את מניות היצוא והשבבים.", "tag": "גאופוליטיקה", "impact": "medium", "tickers": []}, {"title": "דירקטוריון פפסיקו שוקל להחליף את המנכ\"ל", "summary": "לפי וול סטריט ג'ורנל, הדירקטוריון בוחן מחליפים למנכ\"ל רמון לגוארטה. המניה נמוכה בכ-32% מהשיא של 2023. נבחנת גם מכירה של פעילות הבקבוק וההפצה.", "why": "שינוי מנהלים ומכירת נכסים עשויים לפתוח ערך. הביקוש החלש למותגים בצפון אמריקה מעיד על צרכן לחוץ.", "tag": "צריכה", "impact": "medium", "tickers": ["PEP"]}], "stock_stories": [{"ticker": "UAL", "move": "+10.8%", "direction": "up", "story": "צניחת הנפט מורידה את עלות הדלק, ההוצאה הגדולה ביותר של חברת תעופה. המניה הגיעה ל-113 דולר."}, {"ticker": "META", "move": "+5.9%", "direction": "up", "story": "ג'יי.פי מורגן בחר בה כמניית האינטרנט המובילה ל-2027. היא נהנתה גם מההתאוששות בטכנולוגיה."}, {"ticker": "GME", "move": "-13%", "direction": "down", "story": "גיימסטופ הודיעה על הנפקה של 600 מיליון מניות. המשמעות היא דילול חד לבעלי המניות הקיימים."}], "horizons": {"now": [{"title": "ריבאונד שבבים מול שבוע שבור", "analysis": "הזינוק ביום שישי היה טכני, אחרי מכירת יתר. כדי שיחזיק, צריך שאורקל ומיקרון יוכיחו שהביקוש וההשקעות בתשתיות נמשכים, גם כשהמימון מתייקר.", "signal": "neutral", "watch": "S\u0026P 500 מעל 7,000; תחזית ההשקעות של אורקל"}, {"title": "נתוני השבוע יכריעו את המשך ההעלאות", "analysis": "מדד המחירים ליצרן צפוי לרדת ב-0.2% והמכירות הקמעונאיות צפויות להיות שטוחות. נתונים רכים יחד עם נפט זול יקטינו את הסיכוי להעלאה בינואר.", "signal": "bullish", "watch": "מכירות קמעונאיות 16.12; תשואת 10 שנים מתחת ל-4.85%"}], "near": [{"title": "המלחמה באיראן: מצור, תקיפות וסיכון נפט", "analysis": "המצור על איראן חוסם יצוא בשווי יותר מ-35 מיליארד דולר, ואיראן תוקפת מכליות כמעט כל יום. השוק כבר תמחר הרגעה, אז הסלמה מפתיעה תקפיץ את ברנט מהר.", "signal": "neutral", "watch": "ברנט: 80 דולר למטה, 90 דולר למעלה"}, {"title": "פד ניצי מול צרכן שנחלש", "analysis": "הפד צופה שתי העלאות ב-2027, למרות שהצריכה מאטה. חברות קטנות וממונפות במדד Russell 2000 פגיעות במיוחד, עד שהאינפלציה תתחיל לרדת מ-3.7%.", "signal": "bearish", "watch": "מדד המחירים לצרכן של ינואר; החלטת הפד בסוף ינואר"}], "far": [{"title": "הבינה המלאכותית עוברת ממבחן ביקוש למבחן מימון", "analysis": "ההכנסות של ברודקום כמעט הוכפלו, אבל ספקיות הענן החדשות תלויות בחוב יקר. המנצחות יהיו חברות עם תזרים מזומנים חזק, ולא ספקיות ממונפות.", "signal": "neutral", "watch": "הודעות על הקפאת פרויקטים של מרכזי נתונים"}, {"title": "סוף הגלובליזציה: הסכמי סחר דו-צדדיים", "analysis": "ואנס הכריז ש\"עידן הגלובליזם נגמר\". הסכם עם וייטנאם ודיאלוג זהיר עם סין מסמנים שרשראות אספקה מקומיות, והמשמעות היא אינפלציה גבוהה יותר לאורך זמן.", "signal": "neutral", "watch": "תוצאות פגישת טראמפ-שי בפסגת G20"}]}, "calendar": [{"date": "14.12", "day": "שני", "event": "דוח אורקל", "why": "מבחן ראשון למימון תשתיות הבינה המלאכותית אחרי אזהרת אנבידיה.", "importance": "high"}, {"date": "15.12", "day": "שלישי", "event": "מדד המחירים ליצרן לנובמבר", "why": "צפויה ירידה של 0.2%. מגמת אינפלציה שתשפיע על ההחלטה הבאה של הפד.", "importance": "high"}, {"date": "16.12", "day": "רביעי", "event": "מכירות קמעונאיות ודוח לנאר", "why": "צפי לצמיחה אפסית. ידאיג את השוק בנוגע לצרכן ולשוק הדיור.", "importance": "high"}, {"date": "17.12", "day": "חמישי", "event": "החלטות ריבית באירופה ובבריטניה; דוחות מיקרון ונייקי", "why": "בבוקר החלטות הבנקים המרכזיים, ובערב מבחן הזיכרונים והצרכן.", "importance": "high"}, {"date": "18.12", "day": "שישי", "event": "החלטת הריבית ביפן ודוח קרניבל", "why": "העלאה ביפן עלולה לטלטל את המטבעות. קרניבל תראה אם הנפט הזול עוזר לה.", "importance": "medium"}], "risks": [{"title": "עוד העלאות ריבית מהפד", "detail": "אינפלציה תקועה על 3.7% עלולה להקדים העלאה כבר בינואר ולהכביד על המכפילים."}, {"title": "משבר מימון בבינה המלאכותית", "detail": "הקפאת פרויקטים אצל ספקיות הענן עלולה לגרור ירידות בכל שרשרת השבבים."}, {"title": "הסלמה במפרץ הפרסי", "detail": "איראן כבר פגעה ב-66 כלי שיט. תקיפה מוצלחת תחזיר את ברנט מעל 90 דולר."}], "opportunities": [{"title": "חברות תעופה ותיירות", "detail": "נפט זול משפר מרווחים. דוח קרניבל ב-18.12 יכול לשמש טריגר."}, {"title": "מובילות שבבים עם תזרים חזק", "detail": "הירידות פגעו גם בחברות עם הכנסות מוכחות, כמו ברודקום ומיקרון. כדאי לחפש נקודות כניסה."}, {"title": "צריכה בסיסית במצב מפנה", "detail": "שינוי ניהולי ומכירת נכסים בפפסיקו יכולים לשחרר ערך במניה שנמצאת בשפל."}], "takeaway": "השוק מתמחר עכשיו פד ניצי ושאלה פתוחה לגבי מימון הבינה המלאכותית. נפט זול הוא כרית הביטחון היחידה. כדאי להישאר סלקטיביים, להעדיף חברות עם תזרים חזק ולהמתין לאורקל ולמכירות הקמעונאיות לפני הגדלת חשיפה.", "date": "12.12.2026", "weekday": "שבת", "generated": "23:01", "archive": []}</script>
+<script>
+(() => {
+  "use strict";
+  const D = JSON.parse(document.getElementById("deck-data").textContent);
+
+  /* ── tiny DOM builder: every string goes through textContent (data comes from the web) ── */
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "style") el.setAttribute("style", v);
+      else el.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) {
+      if (kid == null || kid === false || kid === "") continue;
+      el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    }
+    return el;
+  }
+  const arr = x => Array.isArray(x) ? x : [];
+  let rvCount = 0;
+  const rv = (el) => { el.classList.add("rv"); el.style.setProperty("--i", rvCount++); return el; };
+  const dirClass = d => d === "up" ? "up" : d === "down" ? "down" : "";
+  const SIG = { bullish: ["שורי", "sig-bull"], bearish: ["דובי", "sig-bear"], neutral: ["ניטרלי", "sig-neutral"] };
+  const sig = s => { const [t, c] = SIG[s] || SIG.neutral; return h("span", { class: "chip " + c }, t); };
+  const words = (...t) => t.join(" ").split(/\s+/).filter(Boolean).length;
+
+  /* ── slide factories: each returns {kicker, title, el, words} ── */
+  const slides = [];
+  function add(kind, kicker, title, build, extraClass) {
+    rvCount = 0;
+    const el = h("section", { class: "slide " + (extraClass || ""), "aria-roledescription": "שקף" });
+    const textLen = build(el);
+    slides.push({ kind, kicker, title, el, words: textLen || 30 });
+  }
+
+  // 1. Cover
+  add("cover", "פתיחה", D.headline || "המצגת היומית", el => {
+    const score = Math.max(0, Math.min(100, Number(D.mood && D.mood.score) || 50));
+    const ang = -90 + score * 1.8;
+    el.append(
+      rv(h("div", { class: "date" }, `יום ${D.weekday || ""} · ${D.date || ""}`)),
+      rv(h("div", { class: "mast" }, "המצגת", h("br"), "היומית")),
+      h("div", { class: "mast-line" }),
+      rv(h("p", { class: "headline" }, D.headline || "")),
+      D.dek ? rv(h("p", { class: "dek" }, D.dek)) : null,
+    );
+    if (D.mood) {
+      const svg = `<svg viewBox="0 0 100 56" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#f87171"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+        <path d="M8 50 A42 42 0 0 1 92 50" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+        <g class="needle"><line x1="50" y1="50" x2="50" y2="14" stroke="#f4f1ea" stroke-width="2.5" stroke-linecap="round"/></g>
+        <circle cx="50" cy="50" r="4.5" fill="#f4f1ea"/></svg>`;
+      const g = h("div", { class: "gauge" });
+      g.innerHTML = svg;  // static markup only, no data inside
+      g.append(h("div", {}, h("div", { class: "lbl" }, `מצב רוח בשוק: ${D.mood.label || ""}`),
+                             h("div", { class: "mood-why" }, D.mood.why || "")));
+      g.dataset.angle = ang;
+      el.append(rv(g));
+    }
+    el.append(rv(h("div", { class: "meta" })));  // filled once all slides exist
+    return words(D.headline, D.dek, D.mood && D.mood.why) + 10;
+  }, "cover");
+
+  // 2. Market board
+  if (arr(D.market_us).length || arr(D.commodities).length) {
+    add("board", "לוח השוק", "איך נסגר המסחר", el => {
+      const tile = m => h("div", { class: "tile " + dirClass(m.direction) },
+        h("div", { class: "n" }, m.name), h("div", { class: "v" }, m.value), h("div", { class: "c" }, m.change));
+      el.append(rv(h("div", { class: "kicker" }, "לוח השוק")), rv(h("h2", { class: "title" }, "איך נסגר המסחר")));
+      if (D.market_summary) el.append(rv(h("p", { class: "dek" }, D.market_summary)));
+      el.append(rv(h("div", { class: "board" }, arr(D.market_us).map(tile))));
+      if (arr(D.commodities).length) {
+        el.append(rv(h("div", { class: "sub" }, "סחורות · אג״ח · קריפטו")),
+                  rv(h("div", { class: "board" }, arr(D.commodities).map(tile))));
+      }
+      return 22 + words(D.market_summary || "");
+    });
+  }
+
+  // 3. Events: one per slide
+  const evs = arr(D.events);
+  evs.forEach((e, i) => {
+    add("event", `מה קרה · ${i + 1} מתוך ${evs.length}`, e.title, el => {
+      const impact = { high: ["השפעה גבוהה", "warn"], medium: ["השפעה בינונית", ""], low: ["השפעה נמוכה", ""] }[e.impact] || null;
+      el.append(
+        rv(h("div", { class: "ev-num" }, String(i + 1).padStart(2, "0"))),
+        rv(h("div", { class: "kicker" }, e.tag || "חדשות", h("b", {}, `${i + 1}/${evs.length}`))),
+        rv(h("h2", { class: "title" }, e.title)),
+        rv(h("p", { class: "dek" }, e.summary)),
+        e.why ? rv(h("div", { class: "why" }, h("h4", {}, "למה זה חשוב לך"), h("p", {}, e.why))) : null,
+        rv(h("div", { class: "chips" },
+          impact ? h("span", { class: "chip " + impact[1] }, impact[0]) : null,
+          arr(e.tickers).map(t => h("span", { class: "chip t" }, t)))),
+      );
+      return words(e.title, e.summary, e.why);
+    });
+  });
+
+  // 4. Movers
+  if (arr(D.stock_stories).length) {
+    add("movers", "מניות בתנועה", "מי זזה ולמה", el => {
+      el.append(rv(h("div", { class: "kicker" }, "מניות בתנועה")), rv(h("h2", { class: "title" }, "מי זזה ולמה")),
+        h("div", { class: "movers" }, arr(D.stock_stories).map(s => rv(h("div", { class: "mover " + dirClass(s.direction) },
+          h("div", { class: "tk" }, h("b", {}, s.ticker), h("span", {}, s.move)), h("p", {}, s.story))))));
+      return words(...arr(D.stock_stories).map(s => s.story));
+    });
+  }
+
+  // 5. Horizons: now / near / far
+  const HZ = [["now", "עכשיו", "ימים–שבועות"], ["near", "בקרוב", "1–6 חודשים"], ["far", "רחוק", "חצי שנה ומעלה"]];
+  const HZ_TITLE = { now: "מה מזיז את השוק עכשיו", near: "מה מחכה בחודשים הקרובים", far: "המגמות הגדולות של התקופה" };
+  HZ.forEach(([key, name], idx) => {
+    const items = arr(D.horizons && D.horizons[key]);
+    if (!items.length) return;
+    add("horizon", `ניתוח · ${name}`, HZ_TITLE[key], el => {
+      el.append(
+        rv(h("div", { class: "track", "aria-label": `אופק זמן: ${name}` },
+          HZ.map(([, n, sub], j) => h("div", { class: "stop" + (j === idx ? " here" : "") }, n, h("small", {}, sub))))),
+        rv(h("div", { class: "kicker" }, `ניתוח · ${name}`)),
+        rv(h("h2", { class: "title" }, HZ_TITLE[key])),
+        h("div", { style: "margin-top:16px" }, items.map(t => rv(h("article", { class: "theme" },
+          h("h3", {}, h("span", {}, t.title), sig(t.signal)),
+          h("p", {}, t.analysis),
+          t.watch ? h("div", { class: "watch" }, h("span", {}, "לעקוב: " + t.watch)) : null)))),
+      );
+      return words(...items.map(t => `${t.title} ${t.analysis} ${t.watch || ""}`));
+    });
+  });
+
+  // 6. Calendar
+  if (arr(D.calendar).length) {
+    add("calendar", "ביומן", "האירועים שיזיזו את השוק", el => {
+      el.append(rv(h("div", { class: "kicker" }, "ביומן")), rv(h("h2", { class: "title" }, "האירועים שיזיזו את השוק")),
+        h("div", { class: "cal" }, arr(D.calendar).map(c => rv(h("div", { class: "cal-row " + (c.importance === "high" ? "high" : "") },
+          h("div", { class: "cal-date" }, h("b", { class: "num" }, c.date), h("span", {}, c.day || "")),
+          h("div", {}, h("h4", {}, c.event), h("p", {}, c.why)))))));
+      return words(...arr(D.calendar).map(c => `${c.event} ${c.why}`));
+    });
+  }
+
+  // 7. Risks vs opportunities
+  if (arr(D.risks).length || arr(D.opportunities).length) {
+    add("duel", "סיכונים מול הזדמנויות", "על מה לשמור, ומה לחפש", el => {
+      const list = (cls, label, items) => h("div", { class: "side " + cls }, h("h4", {}, label),
+        h("ul", {}, items.map(x => h("li", {}, h("b", {}, x.title), h("span", {}, x.detail)))));
+      el.append(rv(h("div", { class: "kicker" }, "סיכונים מול הזדמנויות")), rv(h("h2", { class: "title" }, "על מה לשמור, ומה לחפש")),
+        h("div", { class: "duel" }, rv(list("risk", "סיכונים", arr(D.risks))), rv(list("opp", "הזדמנויות", arr(D.opportunities)))));
+      return words(...[...arr(D.risks), ...arr(D.opportunities)].map(x => `${x.title} ${x.detail}`));
+    });
+  }
+
+  // 8. Bottom line
+  add("end", "השורה התחתונה", "השורה התחתונה", el => {
+    const replay = h("button", { class: "btn primary", "data-act": "replay" }, "לצפות שוב");
+    const all = h("button", { class: "btn", "data-act": "menu" }, "כל השקפים");
+    el.append(rv(h("div", { class: "kicker" }, "השורה התחתונה")), rv(h("p", { class: "quote" }, D.takeaway || "")),
+      rv(h("div", { class: "actions" }, replay, all)));
+    if (arr(D.archive).length) {
+      el.append(rv(h("div", { class: "archive" }, h("div", { class: "sub" }, "מצגות קודמות"),
+        arr(D.archive).map(a => h("a", { href: a.href }, a.date)))));
+    }
+    el.append(rv(h("p", { class: "disclaimer" }, "נכתב אוטומטית בעזרת בינה מלאכותית ממקורות פתוחים. לא ייעוץ השקעות; בדקו נתונים לפני כל החלטה.")));
+    return words(D.takeaway);
+  }, "end");
+
+  /* ── mount ── */
+  const deck = document.getElementById("deck");
+  const stage = document.getElementById("slides");
+  const barsEl = document.getElementById("bars");
+  slides.forEach((s, i) => {
+    s.el.setAttribute("aria-label", `${i + 1} מתוך ${slides.length}: ${s.title}`);
+    stage.append(s.el);
+    barsEl.append(h("div", { class: "bar" }, h("i")));
+    // Reading time: ~3 Hebrew words per second, plus time to take in the layout.
+    s.ms = Math.round(Math.min(26, Math.max(7, s.words / 3 + 3)) * 1000);
+  });
+  // fix the cover meta now that the totals are known
+  const totalSec = slides.reduce((a, s) => a + s.ms, 0) / 1000;
+  const meta = slides[0].el.querySelector(".meta");
+  if (meta) meta.textContent = `${slides.length} שקפים · כ־${Math.max(1, Math.round(totalSec / 60))} דקות · עודכן ${D.generated || ""}`;
+  document.getElementById("hdate").textContent = D.date || "";
+  const bars = [...barsEl.children];
+
+  /* ── menu ── */
+  const menu = document.getElementById("menu");
+  const menuList = document.getElementById("menuList");
+  slides.forEach((s, i) => menuList.append(h("li", {}, h("button", { "data-go": i },
+    h("span", { class: "i num" }, String(i + 1)), h("span", {}, h("span", { class: "k" }, s.kicker), h("span", { class: "t" }, s.title))))));
+
+  /* ── player ── */
+  let cur = -1, startedAt = 0, elapsed = 0, paused = false, holdPause = false, raf = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function show(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => {
+      s.el.classList.toggle("on", j === i);
+      s.el.classList.toggle("before", j < i);
+      s.el.setAttribute("aria-hidden", j === i ? "false" : "true");
+    });
+    bars.forEach((b, j) => { b.classList.toggle("done", j < i); b.firstChild.style.width = j < i ? "100%" : "0"; });
+    cur = i; elapsed = 0; startedAt = performance.now();
+    const s = slides[i];
+    s.el.scrollTop = 0;
+    const g = s.el.querySelector(".gauge");
+    if (g) requestAnimationFrame(() => { g.querySelector(".needle").style.transform = `rotate(${g.dataset.angle}deg)`; });
+    document.getElementById("count").textContent = `${i + 1} / ${slides.length}`;
+    document.getElementById("footLabel").textContent = s.kicker;
+    [...menuList.children].forEach((li, j) => li.classList.toggle("cur", j === i));
+    history.replaceState(null, "", "#" + (i + 1));
+  }
+  const next = () => { if (cur < slides.length - 1) show(cur + 1); else { elapsed = slides[cur].ms; } };
+  const prev = () => show(cur - 1);
+
+  function isPaused() { return paused || holdPause || menu.classList.contains("open") || hint.classList.contains("show") || document.hidden; }
+  function setPaused(p) {
+    paused = p;
+    deck.classList.toggle("paused", p);
+    document.getElementById("icoPause").hidden = p;
+    document.getElementById("icoPlay").hidden = !p;
+  }
+
+  let last = performance.now();
+  function tick(now) {
+    const dt = now - last; last = now;
+    if (!isPaused() && cur >= 0) {
+      elapsed += dt;
+      const s = slides[cur];
+      const p = Math.min(1, elapsed / s.ms);
+      bars[cur].firstChild.style.width = (p * 100).toFixed(2) + "%";
+      if (p >= 1 && cur < slides.length - 1) show(cur + 1);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  /* ── input: tap zones (RTL: right = back, rest = forward), swipe, hold to pause ── */
+  let down = null, holdTimer = 0;
+  stage.addEventListener("pointerdown", e => {
+    if (e.target.closest("button, a")) return;
+    down = { x: e.clientX, y: e.clientY, t: performance.now() };
+    holdTimer = setTimeout(() => { holdPause = true; deck.classList.add("paused"); }, 220);
+  });
+  const release = e => {
+    clearTimeout(holdTimer);
+    if (!down) return;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y, dt = performance.now() - down.t;
+    const wasHold = holdPause;
+    holdPause = false; if (!paused) deck.classList.remove("paused");
+    down = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { dx > 0 ? next() : prev(); return; } // RTL: drag right pulls the next page in
+    if (wasHold || dt > 400 || Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
+    const r = stage.getBoundingClientRect();
+    (e.clientX - r.left) / r.width > 0.7 ? prev() : next();
+  };
+  stage.addEventListener("pointerup", release);
+  stage.addEventListener("pointercancel", () => { clearTimeout(holdTimer); holdPause = false; down = null; if (!paused) deck.classList.remove("paused"); });
+
+  deck.addEventListener("click", e => {
+    const go = e.target.closest("[data-go]");
+    if (go) { menu.classList.remove("open"); show(+go.dataset.go); return; }
+    const act = e.target.closest("[data-act]");
+    if (act && act.dataset.act === "replay") { setPaused(false); show(0); }
+    if (act && act.dataset.act === "menu") menu.classList.add("open");
+  });
+  document.getElementById("btnPause").addEventListener("click", () => setPaused(!paused));
+  document.getElementById("btnMenu").addEventListener("click", () => menu.classList.add("open"));
+  document.getElementById("menuClose").addEventListener("click", () => menu.classList.remove("open"));
+  document.getElementById("btnNext").addEventListener("click", next);
+  document.getElementById("btnPrev").addEventListener("click", prev);
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft" || e.key === "PageDown") next();
+    else if (e.key === "ArrowRight" || e.key === "PageUp") prev();
+    else if (e.key === " ") { e.preventDefault(); setPaused(!paused); }
+    else if (e.key === "Escape") { menu.classList.remove("open"); hint.classList.remove("show"); }
+    else if (e.key === "Home") show(0);
+  });
+
+  /* ── first-run hint ── */
+  const hint = document.getElementById("hint");
+  let seen = false;
+  try { seen = localStorage.getItem("deckHintSeen") === "1"; } catch (_) {}
+  const fromHash = parseInt(location.hash.slice(1), 10);
+  if (!seen && !Number.isFinite(fromHash)) hint.classList.add("show");  // deep links skip the intro
+  document.getElementById("hintClose").addEventListener("click", () => {
+    hint.classList.remove("show");
+    try { localStorage.setItem("deckHintSeen", "1"); } catch (_) {}
+  });
+
+  show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+  if (reduce) setPaused(true);  // no auto-advance for people who asked for less motion
+  raf = requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
