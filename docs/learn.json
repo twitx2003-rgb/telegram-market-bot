@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T11:19:53.701830+00:00",
+  "generated_at": "2026-12-13T03:07:36.418897+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -66,31 +66,22 @@
     ]
   },
   "x_synthesis": {
-    "total": 160,
+    "total": 71,
     "sentiment": {
       "bullish": {
-        "count": 29,
-        "pct": 18
+        "count": 11,
+        "pct": 15
       },
       "bearish": {
-        "count": 19,
-        "pct": 12
+        "count": 9,
+        "pct": 13
       },
       "neutral": {
-        "count": 112,
-        "pct": 70
+        "count": 51,
+        "pct": 72
       }
     },
-    "top_tickers": [
-      [
-        "$NVDA",
-        2
-      ],
-      [
-        "$ANT",
-        1
-      ]
-    ],
+    "top_tickers": [],
     "top_tweets": [
       {
         "text": "Everyday Tesla shareholders are expressing frustration about being left out of the AI boom. on.wsj.com/49kmMM8 The farcical nature of the Space-X Tesla merger talks are leaving Elon’s biggest fans feeling frustrated abou",
@@ -98,47 +89,23 @@
         "url": "https://on.wsj.com/49kmMM8",
         "sentiment": "neutral",
         "tag": "M&A",
-        "time": "לפני 45ד׳"
+        "time": "לפני 16ש׳"
       },
       {
-        "text": "Fed's Barkin: Fed has to be attentive to broad-based financial conditions, but nothing yet in stock or other market action to argue against Wednesday's rate hike.",
-        "handle": "FinancialJuice",
-        "url": "https://bsky.app/profile/financialjuice.bsky.social/post/3n4frbeharr2t",
-        "sentiment": "bullish",
-        "tag": "FED",
-        "time": "לפני 19ש׳"
-      },
-      {
-        "text": "Fed's Goolsbee: How steep the path of rate hikes will be depends on inflation.",
-        "handle": "FinancialJuice",
-        "url": "https://bsky.app/profile/financialjuice.bsky.social/post/3n4foe3mymr2x",
-        "sentiment": "neutral",
-        "tag": "FED",
-        "time": "לפני 20ש׳"
-      },
-      {
-        "text": "Back-to-back mergers cement Hogan Lovells' hold on New York reut.rs/49ghn8U Back-to-back mergers cement Hogan Lovells' hold on New York",
+        "text": "From court testimony in Tehran to corporate filings in London and Dubai, Reuters traced the path of an Iranian sanctions-evasion network. Read the investigation into the former death row inmate who helped build the trust",
         "handle": "Reuters",
-        "url": "https://reut.rs/49ghn8U",
+        "url": "https://bsky.app/profile/reuters.com/post/3n4j36n2fez2m",
         "sentiment": "neutral",
-        "tag": "M&A",
-        "time": "לפני 8ש׳"
+        "tag": "NEWS",
+        "time": "לפני 3ש׳"
       },
       {
-        "text": "Analysts at Anthropic’s IPO underwriting banks will deliver their recommendations Monday, testing the investor enthusiasm that fueled the company’s record-setting debut Anthropic Set for Wall Street’s Verdict as Post-IPO",
-        "handle": "Bloomberg News",
-        "url": "https://bloom.bg/4AKKEom",
+        "text": "'Dunesday' tickets for $300? Movie resale listings surge ahead of 'Avengers' and 'Dune' premieres 'Dunesday' tickets for $300? Movie resale listings surge ahead of 'Avengers' and 'Dune' premieres",
+        "handle": "CNBC",
+        "url": "https://cnb.cx/4l4MF9S",
         "sentiment": "bullish",
         "tag": "NEWS",
-        "time": "לפני 10ש׳"
-      },
-      {
-        "text": "An attorney for Federal Reserve Governor Lisa Cook raised new concerns over the fairness of a meeting planned for Monday at which White House officials say they will evaluate allegations of mortgage fraud against Cook Li",
-        "handle": "Bloomberg News",
-        "url": "https://bloom.bg/4l40Pbn",
-        "sentiment": "bullish",
-        "tag": "FED",
-        "time": "לפני 11ש׳"
+        "time": "לפני 14ש׳"
       },
       {
         "text": "David Lisnard, the mayor of Cannes, has surged to third place in several polls for France’s 2027 presidential election. ➡️The colorful outsider is campaigning on a smaller state, curb immigration and simplify France’s la",
@@ -146,15 +113,39 @@
         "url": "https://bsky.app/profile/cnbc.com/post/3n4hqn4sk5f2e",
         "sentiment": "bullish",
         "tag": "NEWS",
-        "time": "לפני 24ד׳"
+        "time": "לפני 16ש׳"
       },
       {
-        "text": "What the 10-year Treasury yield is telling us about interest rates in 2027 What the 10-year Treasury yield is telling us about interest rates in 2027",
-        "handle": "CNBC",
-        "url": "https://cnb.cx/4AmI8Ui",
+        "text": "Canada and India sign deal to cut or lower 95% of tariffs ft.trib.al/dxrznrE Canada and India sign deal to cut or lower 95% of tariffs",
+        "handle": "Financial Times",
+        "url": "https://ft.trib.al/dxrznrE",
         "sentiment": "neutral",
-        "tag": "FED",
-        "time": "לפני 18ש׳"
+        "tag": "M&A",
+        "time": "לפני 3ש׳"
+      },
+      {
+        "text": "Cyber security stocks soar as AI fears mount ft.trib.al/fiym3T2 Cyber security stocks soar as AI fears mount",
+        "handle": "Financial Times",
+        "url": "https://ft.trib.al/fiym3T2",
+        "sentiment": "bullish",
+        "tag": "TECH",
+        "time": "לפני 21ש׳"
+      },
+      {
+        "text": "Canada and India concluded free trade talks to cut or eliminate tariffs on over 95% of trade, Canadian Prime Minister Mark Carney said. Canada and India conclude trade talks to cut or eliminate tariffs on over 95% of tra",
+        "handle": "The Associated Press",
+        "url": "https://bit.ly/4ApM1YD",
+        "sentiment": "neutral",
+        "tag": "NEWS",
+        "time": "לפני 4ש׳"
+      },
+      {
+        "text": "Bitcoin developers, some of whom have long worried about the token’s vulnerability to quantum technology, are now working to upgrade its code to protect against AI threats. Bitcoin Will Rely on a Small Community to Make ",
+        "handle": "Bloomberg News",
+        "url": "https://bloom.bg/3XBCboO",
+        "sentiment": "bullish",
+        "tag": "CRYPTO",
+        "time": "לפני 21ש׳"
       }
     ]
   },
