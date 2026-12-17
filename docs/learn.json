@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T21:31:08.714423+00:00",
+  "generated_at": "2026-12-17T02:02:40.179075+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -65,91 +65,86 @@
     ]
   },
   "x_synthesis": {
-    "total": 152,
+    "total": 147,
     "sentiment": {
       "bullish": {
-        "count": 29,
-        "pct": 19
+        "count": 27,
+        "pct": 18
       },
       "bearish": {
-        "count": 23,
+        "count": 22,
         "pct": 15
       },
       "neutral": {
-        "count": 100,
-        "pct": 66
+        "count": 98,
+        "pct": 67
       }
     },
-    "top_tickers": [
-      [
-        "$NVDA",
-        1
-      ]
-    ],
+    "top_tickers": [],
     "top_tweets": [
+      {
+        "text": "The dollar rally extended into an eighth week and is on pace to erase all of its losses triggered when President Donald Trump unveiled tariffs on April 2, 2025. Dollar Inches Closer to Erasing Losses From 2025 Trump Tari",
+        "handle": "Bloomberg News",
+        "url": "https://bloom.bg/4gAM7Fu",
+        "sentiment": "bearish",
+        "tag": "NEWS",
+        "time": "לפני 3ש׳"
+      },
       {
         "text": "BREAKING: OpenAI could publicly file for its IPO as early as February, with a listing targeted for the first half of 2027, per The Information.",
         "handle": "Unusual Whales",
         "url": "https://bsky.app/profile/unusualwhales.bsky.social/post/3n4sh46copc2t",
         "sentiment": "neutral",
         "tag": "TECH",
-        "time": "לפני 4ש׳"
+        "time": "לפני 8ש׳"
       },
       {
-        "text": "Fed's Bowman closely watching inflation for clues on next interest rate move reut.rs/4u0OTt6 Fed's Bowman closely watching inflation for clues on next interest rate move",
-        "handle": "Reuters",
-        "url": "https://reut.rs/4u0OTt6",
+        "text": "Europe’s major central banks poised to follow the Fed with year-end rate hikes Europe’s major central banks poised to follow the Fed with year-end rate hikes",
+        "handle": "CNBC",
+        "url": "https://cnb.cx/4AtUZEg",
         "sentiment": "neutral",
         "tag": "FED",
         "time": "לפני 1ש׳"
       },
       {
-        "text": "India markets regulator restricts IPO grey market premium disclosures reut.rs/4fyMLDe India markets regulator restricts IPO grey market premium disclosures",
+        "text": "Ramp's valuation soars to $78 billion as investors bet big on AI fintech reut.rs/4tYytBy Ramp's valuation soars to $78 billion as investors bet big on AI fintech",
         "handle": "Reuters",
-        "url": "https://reut.rs/4fyMLDe",
-        "sentiment": "neutral",
-        "tag": "NEWS",
-        "time": "לפני 4ש׳"
+        "url": "https://reut.rs/4tYytBy",
+        "sentiment": "bullish",
+        "tag": "TECH",
+        "time": "לפני 1ש׳"
       },
       {
-        "text": "Volkswagen’s supervisory board unanimously approved a $4 billion factory in the US for its Audi brand. VW Board Backs Audi’s $4 Billion US Factory to Sidestep Tariffs",
-        "handle": "Bloomberg News",
-        "url": "https://bloom.bg/4D4npqD",
-        "sentiment": "neutral",
-        "tag": "NEWS",
-        "time": "לפני 2ש׳"
-      },
-      {
-        "text": "Here’s what you need to know to start your day: Morning Briefing Asia US Expects China Tariff Truce Extension as G20 Trade Talks Continue",
-        "handle": "Bloomberg News",
-        "url": "https://bloom.bg/4fHgdqx",
-        "sentiment": "neutral",
-        "tag": "NEWS",
-        "time": "לפני 9ש׳"
-      },
-      {
-        "text": "Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry Banks’ record losing streak plunges sector into bear market. Two major worries plague the industry",
-        "handle": "CNBC",
-        "url": "https://cnb.cx/4ARyf1Z",
+        "text": "Carlsberg's India unit draws SBI, Blackrock as investors in $119.7 million IPO anchor book reut.rs/4fBF2En Carlsberg's India unit draws SBI, Blackrock as investors in $119.7 million IPO anchor book",
+        "handle": "Reuters",
+        "url": "https://reut.rs/4fBF2En",
         "sentiment": "neutral",
         "tag": "NEWS",
         "time": "לפני 3ש׳"
       },
       {
-        "text": "The leaders of Canada, Mexico and Brazil agreed to create a group to strengthen trade and security ties in an effort to reduce their reliance on the U.S., which has imposed tariffs on the three countries and attempted to",
-        "handle": "The Wall Street Journal",
-        "url": "https://on.wsj.com/4AZskHW?utm_medium=social&utm_source=bluesky",
+        "text": "The US lifted a 12.5% tariff on some Colombian exports in a sign of warming ties between President Trump and his counterpart, Abelardo de la Espriella US Lifts Tariffs on Colombian Goods as Ties With Trump Deepen",
+        "handle": "Bloomberg News",
+        "url": "https://bloom.bg/4lSpXC6",
         "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 18ש׳"
+        "time": "לפני 32ד׳"
       },
       {
-        "text": "Investors hunt for bonds poised to benefit from 2027 rate cuts ft.trib.al/j9b9rCW Investors hunt for bonds poised to benefit from 2027 rate cuts",
-        "handle": "Financial Times",
-        "url": "https://ft.trib.al/j9b9rCW",
-        "sentiment": "bearish",
+        "text": "A slight dip in mortgage interest rates in the last month did nothing to encourage single-family homebuilders in the U.S. Read more: cnb.cx/4jUxdLc",
+        "handle": "CNBC",
+        "url": "https://bsky.app/profile/cnbc.com/post/3n4tbrqewgz2b",
+        "sentiment": "neutral",
         "tag": "FED",
-        "time": "לפני 16ש׳"
+        "time": "לפני 1ש׳"
+      },
+      {
+        "text": "Pilots flying a doomed Learjet private jet that crashed in Florida last month tried to avoid bad weather before flying into a dangerous thunderstorm and losing control, according to a preliminary report released Wednesda",
+        "handle": "The Wall Street Journal",
+        "url": "https://www.wsj.com/us-news/learjet-pilots-changed-course-to-avoid-weather-before-crash-bbd6b699?utm_medium=social&utm_source=bluesky",
+        "sentiment": "bearish",
+        "tag": "NEWS",
+        "time": "לפני 2ש׳"
       }
     ]
   },
