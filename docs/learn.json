@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T20:18:37.434322+00:00",
+  "generated_at": "2026-12-17T23:45:46.080362+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -65,19 +65,19 @@
     ]
   },
   "x_synthesis": {
-    "total": 104,
+    "total": 106,
     "sentiment": {
       "bullish": {
-        "count": 23,
-        "pct": 22
+        "count": 19,
+        "pct": 18
       },
       "bearish": {
         "count": 12,
-        "pct": 12
+        "pct": 11
       },
       "neutral": {
-        "count": 69,
-        "pct": 66
+        "count": 75,
+        "pct": 71
       }
     },
     "top_tickers": [],
@@ -88,15 +88,7 @@
         "url": "https://ft.trib.al/qVLYnc4",
         "sentiment": "bullish",
         "tag": "TECH",
-        "time": "לפני 3ש׳"
-      },
-      {
-        "text": "Japan solar use drops due to record wasted output, bucking global surge reut.rs/4B360x6 Japan solar use drops due to record wasted output, bucking global surge",
-        "handle": "Reuters",
-        "url": "https://reut.rs/4B360x6",
-        "sentiment": "bullish",
-        "tag": "NEWS",
-        "time": "לפני 2ש׳"
+        "time": "לפני 7ש׳"
       },
       {
         "text": "A short but sharp plunge in Tokyo’s temperatures early next week could raise power demand to the highest level for December in six years, according to forecasts. Tokyo Cold Snap Is Set to Push Up Energy Demand Next Week",
@@ -104,7 +96,7 @@
         "url": "https://bloom.bg/4DbqZQ4",
         "sentiment": "bearish",
         "tag": "ENERGY",
-        "time": "לפני 10ש׳"
+        "time": "לפני 14ש׳"
       },
       {
         "text": "OpenAI eyes retail investors in new job posting ahead of expected IPO OpenAI eyes retail investors in new job posting ahead of expected IPO",
@@ -112,7 +104,7 @@
         "url": "https://cnb.cx/4AMEoMF",
         "sentiment": "neutral",
         "tag": "TECH",
-        "time": "לפני 3ש׳"
+        "time": "לפני 6ש׳"
       },
       {
         "text": "Oil prices surge 3% as Iran escalates attacks on Middle East tankers Oil prices surge 3% as Iran escalates attacks on Middle East tankers",
@@ -120,7 +112,7 @@
         "url": "https://cnb.cx/3VSG08o",
         "sentiment": "bullish",
         "tag": "ENERGY",
-        "time": "לפני 4ש׳"
+        "time": "לפני 7ש׳"
       },
       {
         "text": "Breaking news: The Bank of England has kept interest rates steady at 4% as it awaits clearer evidence on the extent of inflationary pressures hitting the British economy https://mrf.lu/GNwq8",
@@ -128,15 +120,7 @@
         "url": "https://bsky.app/profile/financialtimes.com/post/3n4uguebjxk2q",
         "sentiment": "neutral",
         "tag": "FED",
-        "time": "לפני 8ש׳"
-      },
-      {
-        "text": "EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding reut.rs/4AyWD7A EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding",
-        "handle": "Reuters",
-        "url": "https://reut.rs/4AyWD7A",
-        "sentiment": "neutral",
-        "tag": "NEWS",
-        "time": "לפני 3ש׳"
+        "time": "לפני 11ש׳"
       },
       {
         "text": "Tens of thousands of US businesses are still waiting for refunds on Trump’s unlawful tariffs Thousands of US Firms Are Still Waiting for Trump Tariff Refunds",
@@ -144,7 +128,23 @@
         "url": "https://bloom.bg/4klLS3t",
         "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 3ש׳"
+        "time": "לפני 7ש׳"
+      },
+      {
+        "text": "Pilots flying a doomed Learjet private jet that crashed in Florida last month tried to avoid bad weather before flying into a dangerous thunderstorm and losing control, according to a preliminary report released Wednesda",
+        "handle": "The Wall Street Journal",
+        "url": "https://www.wsj.com/us-news/learjet-pilots-changed-course-to-avoid-weather-before-crash-bbd6b699?utm_medium=social&utm_source=bluesky",
+        "sentiment": "bearish",
+        "tag": "NEWS",
+        "time": "לפני 23ש׳"
+      },
+      {
+        "text": "Swiss Government sees 2026 GDP (sport event adj) growth at 1.7% (previous forecast was 1.7%).",
+        "handle": "FinancialJuice",
+        "url": "https://bsky.app/profile/financialjuice.bsky.social/post/3n4tz75s2jw2f",
+        "sentiment": "neutral",
+        "tag": "MACRO",
+        "time": "לפני 15ש׳"
       }
     ]
   },
