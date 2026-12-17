@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T15:38:09.003752+00:00",
+  "generated_at": "2026-12-17T20:18:37.434322+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -65,53 +65,37 @@
     ]
   },
   "x_synthesis": {
-    "total": 126,
+    "total": 104,
     "sentiment": {
       "bullish": {
-        "count": 22,
-        "pct": 17
+        "count": 23,
+        "pct": 22
       },
       "bearish": {
-        "count": 18,
-        "pct": 14
+        "count": 12,
+        "pct": 12
       },
       "neutral": {
-        "count": 86,
-        "pct": 68
+        "count": 69,
+        "pct": 66
       }
     },
     "top_tickers": [],
     "top_tweets": [
       {
-        "text": "The dollar rally extended into an eighth week and is on pace to erase all of its losses triggered when President Donald Trump unveiled tariffs on April 2, 2025. Dollar Inches Closer to Erasing Losses From 2025 Trump Tari",
-        "handle": "Bloomberg News",
-        "url": "https://bloom.bg/4gAM7Fu",
-        "sentiment": "bearish",
-        "tag": "NEWS",
-        "time": "לפני 17ש׳"
-      },
-      {
-        "text": "BREAKING: OpenAI could publicly file for its IPO as early as February, with a listing targeted for the first half of 2027, per The Information.",
-        "handle": "Unusual Whales",
-        "url": "https://bsky.app/profile/unusualwhales.bsky.social/post/3n4sh46copc2t",
-        "sentiment": "neutral",
+        "text": "Nasdaq soars as traders pivot back into AI stocks in late-year rally ft.trib.al/qVLYnc4 Nasdaq soars as traders pivot back into AI stocks in late-year rally",
+        "handle": "Financial Times",
+        "url": "https://ft.trib.al/qVLYnc4",
+        "sentiment": "bullish",
         "tag": "TECH",
-        "time": "לפני 22ש׳"
+        "time": "לפני 3ש׳"
       },
       {
-        "text": "Crypto crash punishes Trump-backed firms over aggressive bitcoin bets reut.rs/3WtwI34 Crypto crash punishes Trump-backed firms over aggressive bitcoin bets",
+        "text": "Japan solar use drops due to record wasted output, bucking global surge reut.rs/4B360x6 Japan solar use drops due to record wasted output, bucking global surge",
         "handle": "Reuters",
-        "url": "https://reut.rs/3WtwI34",
-        "sentiment": "bearish",
-        "tag": "CRYPTO",
-        "time": "לפני 37ד׳"
-      },
-      {
-        "text": "Taiwan hikes benchmark interest rate to curb inflation for first time in three years reut.rs/3VQbv3a Taiwan hikes benchmark interest rate to curb inflation for first time in three years",
-        "handle": "Reuters",
-        "url": "https://reut.rs/3VQbv3a",
-        "sentiment": "neutral",
-        "tag": "FED",
+        "url": "https://reut.rs/4B360x6",
+        "sentiment": "bullish",
+        "tag": "NEWS",
         "time": "לפני 2ש׳"
       },
       {
@@ -120,7 +104,23 @@
         "url": "https://bloom.bg/4DbqZQ4",
         "sentiment": "bearish",
         "tag": "ENERGY",
-        "time": "לפני 6ש׳"
+        "time": "לפני 10ש׳"
+      },
+      {
+        "text": "OpenAI eyes retail investors in new job posting ahead of expected IPO OpenAI eyes retail investors in new job posting ahead of expected IPO",
+        "handle": "CNBC",
+        "url": "https://cnb.cx/4AMEoMF",
+        "sentiment": "neutral",
+        "tag": "TECH",
+        "time": "לפני 3ש׳"
+      },
+      {
+        "text": "Oil prices surge 3% as Iran escalates attacks on Middle East tankers Oil prices surge 3% as Iran escalates attacks on Middle East tankers",
+        "handle": "CNBC",
+        "url": "https://cnb.cx/3VSG08o",
+        "sentiment": "bullish",
+        "tag": "ENERGY",
+        "time": "לפני 4ש׳"
       },
       {
         "text": "Breaking news: The Bank of England has kept interest rates steady at 4% as it awaits clearer evidence on the extent of inflationary pressures hitting the British economy https://mrf.lu/GNwq8",
@@ -128,23 +128,23 @@
         "url": "https://bsky.app/profile/financialtimes.com/post/3n4uguebjxk2q",
         "sentiment": "neutral",
         "tag": "FED",
+        "time": "לפני 8ש׳"
+      },
+      {
+        "text": "EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding reut.rs/4AyWD7A EU sanctions Russian businessman who helped fund Trump Jr's Bahamas wedding",
+        "handle": "Reuters",
+        "url": "https://reut.rs/4AyWD7A",
+        "sentiment": "neutral",
+        "tag": "NEWS",
         "time": "לפני 3ש׳"
       },
       {
-        "text": "Chipotle’s removal of nonstick grill liners may be a tougher sell for other chains Chipotle’s removal of nonstick grill liners may be a tougher sell for other chains",
-        "handle": "CNBC",
-        "url": "https://cnb.cx/49qSirW",
-        "sentiment": "bearish",
-        "tag": "TECH",
-        "time": "לפני 31ד׳"
-      },
-      {
-        "text": "Singapore export growth plunges sharply in November, missing expectations by a wide margin Singapore export growth plunges sharply in November, missing expectations by a wide margin",
-        "handle": "CNBC",
-        "url": "https://cnb.cx/4D888oY",
-        "sentiment": "bearish",
+        "text": "Tens of thousands of US businesses are still waiting for refunds on Trump’s unlawful tariffs Thousands of US Firms Are Still Waiting for Trump Tariff Refunds",
+        "handle": "Bloomberg News",
+        "url": "https://bloom.bg/4klLS3t",
+        "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 12ש׳"
+        "time": "לפני 3ש׳"
       }
     ]
   },
