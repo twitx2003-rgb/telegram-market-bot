@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:56:29.598278+00:00",
+  "generated_at": "2026-12-19T00:09:32.230886+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -65,11 +65,11 @@
     ]
   },
   "x_synthesis": {
-    "total": 140,
+    "total": 138,
     "sentiment": {
       "bullish": {
-        "count": 32,
-        "pct": 23
+        "count": 30,
+        "pct": 22
       },
       "bearish": {
         "count": 20,
@@ -77,7 +77,7 @@
       },
       "neutral": {
         "count": 88,
-        "pct": 63
+        "pct": 64
       }
     },
     "top_tickers": [],
@@ -88,15 +88,39 @@
         "url": "https://cnb.cx/4AXc1vw",
         "sentiment": "bullish",
         "tag": "FED",
-        "time": "לפני 6ש׳"
+        "time": "לפני 9ש׳"
       },
       {
-        "text": "A hot Australian summer is driving a surge in weather derivatives trading, as a powerful El Niño set to peak in coming weeks raises the odds of unusually high temperatures. Australia Weather Derivatives Trading Surges on",
-        "handle": "Bloomberg News",
-        "url": "https://bloom.bg/3VZLRJ4",
-        "sentiment": "bullish",
+        "text": "Takeover target Imperial should seek £52 a share or walk away, investor says reut.rs/4DbJrIg Takeover target Imperial should seek £52 a share or walk away, investor says",
+        "handle": "Reuters",
+        "url": "https://reut.rs/4DbJrIg",
+        "sentiment": "neutral",
+        "tag": "M&A",
+        "time": "לפני 1ש׳"
+      },
+      {
+        "text": "US issues Iran-related sanctions targeting petroleum and petrochemical products trade reut.rs/4D8pkdV US issues Iran-related sanctions targeting petroleum and petrochemical products trade",
+        "handle": "Reuters",
+        "url": "https://reut.rs/4D8pkdV",
+        "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 12ש׳"
+        "time": "לפני 1ש׳"
+      },
+      {
+        "text": "Efforts to ban the far-right Alternative for Germany gained some traction on Friday as the upper house of parliament approved a motion to examine potentially fraught constitutional options to deal with the party, which h",
+        "handle": "Bloomberg News",
+        "url": "https://bloom.bg/4kp5y6x",
+        "sentiment": "bullish",
+        "tag": "M&A",
+        "time": "לפני 39ד׳"
+      },
+      {
+        "text": "A bullish trade targeting the 10-year Treasury yield falling below 4% by January’s Federal Reserve policy meeting vaulted to one of the market’s most popular bets this week. Popular Treasuries Trade Targets 10-Year Yield",
+        "handle": "Bloomberg News",
+        "url": "https://bloom.bg/49BM5JM",
+        "sentiment": "bullish",
+        "tag": "FED",
+        "time": "לפני 1ש׳"
       },
       {
         "text": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’? The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
@@ -104,31 +128,7 @@
         "url": "https://cnb.cx/4u93PWn",
         "sentiment": "neutral",
         "tag": "FED",
-        "time": "לפני 5ש׳"
-      },
-      {
-        "text": "EU, UK expected to agree two-year delay to post-Brexit EV trade deal to avoid tariffs, sources say reut.rs/4jTfEer EU, UK expected to agree two-year delay to post-Brexit EV trade deal to avoid tariffs, sources say",
-        "handle": "Reuters",
-        "url": "https://reut.rs/4jTfEer",
-        "sentiment": "neutral",
-        "tag": "M&A",
-        "time": "לפני 16ד׳"
-      },
-      {
-        "text": "CVC nears takeover bid for H&F-backed Verisure a year after IPO, sources say reut.rs/4a6HBeg CVC nears takeover bid for H&F-backed Verisure a year after IPO, sources say",
-        "handle": "Reuters",
-        "url": "https://reut.rs/4a6HBeg",
-        "sentiment": "neutral",
-        "tag": "M&A",
-        "time": "לפני 4ש׳"
-      },
-      {
-        "text": "BREAKING: The Bank of Japan raises interest rates, capping a historic year with the most hikes since 1989. Follow the latest news and analysis BOJ Raises Rates, Ending Year With Most Hikes Since 1989",
-        "handle": "Bloomberg News",
-        "url": "https://bloom.bg/4m1IxYu",
-        "sentiment": "bullish",
-        "tag": "FED",
-        "time": "לפני 17ש׳"
+        "time": "לפני 8ש׳"
       },
       {
         "text": "US cyber insurance claims hit record after surge in AI-powered attacks ft.trib.al/L0Q4TXb US cyber insurance claims hit record after surge in AI-powered attacks",
@@ -136,7 +136,7 @@
         "url": "https://ft.trib.al/L0Q4TXb",
         "sentiment": "bullish",
         "tag": "NEWS",
-        "time": "לפני 13ש׳"
+        "time": "לפני 16ש׳"
       },
       {
         "text": "Chinese IPO applications plummet 94% in second half ft.trib.al/BYRJ9dd Chinese IPO applications plummet 94% in second half",
@@ -144,7 +144,7 @@
         "url": "https://ft.trib.al/BYRJ9dd",
         "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 15ש׳"
+        "time": "לפני 19ש׳"
       }
     ]
   },
