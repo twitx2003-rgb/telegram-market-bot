@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T16:34:23.299705+00:00",
+  "generated_at": "2026-12-19T20:01:30.805604+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -66,19 +66,19 @@
     ]
   },
   "x_synthesis": {
-    "total": 91,
+    "total": 79,
     "sentiment": {
       "bullish": {
-        "count": 13,
-        "pct": 14
+        "count": 9,
+        "pct": 11
       },
       "bearish": {
-        "count": 12,
-        "pct": 13
+        "count": 11,
+        "pct": 14
       },
       "neutral": {
-        "count": 66,
-        "pct": 73
+        "count": 59,
+        "pct": 75
       }
     },
     "top_tickers": [],
@@ -89,7 +89,7 @@
         "url": "https://bloom.bg/49q71n0",
         "sentiment": "neutral",
         "tag": "FED",
-        "time": "לפני 6ש׳"
+        "time": "לפני 10ש׳"
       },
       {
         "text": "Efforts to ban the far-right Alternative for Germany gained some traction on Friday as the upper house of parliament approved a motion to examine potentially fraught constitutional options to deal with the party, which h",
@@ -97,7 +97,7 @@
         "url": "https://bloom.bg/4kp5y6x",
         "sentiment": "bullish",
         "tag": "M&A",
-        "time": "לפני 17ש׳"
+        "time": "לפני 20ש׳"
       },
       {
         "text": "US Treasury lifts sanctions on six companies and nine tankers reut.rs/4BHrlMA US Treasury lifts sanctions on six companies and nine tankers",
@@ -105,7 +105,7 @@
         "url": "https://reut.rs/4BHrlMA",
         "sentiment": "neutral",
         "tag": "MACRO",
-        "time": "לפני 7ש׳"
+        "time": "לפני 10ש׳"
       },
       {
         "text": "Business is booming at Marex Group, a brokerage led by former Lehman Brothers executives, fueled by a string of acquisitions and a penchant for risk that’s turning heads on Wall Street. The Risk-Loving Lehman Alums Takin",
@@ -113,7 +113,7 @@
         "url": "https://on.wsj.com/4AUvltb",
         "sentiment": "neutral",
         "tag": "M&A",
-        "time": "לפני 14ש׳"
+        "time": "לפני 17ש׳"
       },
       {
         "text": "Tidings from ‘A Christmas Carol’ for the IPO market ft.trib.al/cHwiRVw | opinion Tidings from ‘A Christmas Carol’ for the IPO market",
@@ -121,7 +121,7 @@
         "url": "https://ft.trib.al/cHwiRVw",
         "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 10ש׳"
+        "time": "לפני 13ש׳"
       },
       {
         "text": "'Avengers: Doomsday' puts CEO Josh D'Amaro's 'One Disney' strategy in focus 'Avengers: Doomsday' puts CEO Josh D'Amaro's 'One Disney' strategy in focus",
@@ -129,7 +129,7 @@
         "url": "https://cnb.cx/4u8Dl7m",
         "sentiment": "bearish",
         "tag": "NEWS",
-        "time": "לפני 4ש׳"
+        "time": "לפני 7ש׳"
       },
       {
         "text": "These stocks were the S&P 500, Nasdaq and Dow's top market movers for the day — December 18, 2026. 📈📉",
@@ -137,14 +137,14 @@
         "url": "https://bsky.app/profile/cnbc.com/post/3n4y4wfvxci2d",
         "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 17ש׳"
+        "time": "לפני 20ש׳"
       },
       {
-        "text": "In recent weeks, a number of major retailers stopped selling some stuffed toys, dolls, action figures and robots equipped with artificial intelligence chatbots. Major US retailers pull AI chatbot toys after consumer test",
-        "handle": "The Associated Press",
-        "url": "https://bit.ly/4u4Wbw5",
+        "text": "Kevin Warsh has frustrated investors and Donald Trump with his resolve to fight inflation even if it risks fuelling turbulence in US equity markets. https://mrf.lu/G2rXd",
+        "handle": "Financial Times",
+        "url": "https://bsky.app/profile/financialtimes.com/post/3n4y45ayrwa2h",
         "sentiment": "neutral",
-        "tag": "FED",
+        "tag": "MACRO",
         "time": "לפני 20ש׳"
       }
     ]
