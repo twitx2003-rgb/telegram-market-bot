@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T11:31:40.287394+00:00",
+  "generated_at": "2026-12-19T16:34:23.299705+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -66,38 +66,30 @@
     ]
   },
   "x_synthesis": {
-    "total": 98,
+    "total": 91,
     "sentiment": {
       "bullish": {
-        "count": 20,
-        "pct": 20
-      },
-      "bearish": {
-        "count": 14,
+        "count": 13,
         "pct": 14
       },
+      "bearish": {
+        "count": 12,
+        "pct": 13
+      },
       "neutral": {
-        "count": 64,
-        "pct": 65
+        "count": 66,
+        "pct": 73
       }
     },
     "top_tickers": [],
     "top_tweets": [
-      {
-        "text": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates New York Fed President Williams says AI-driven inflation likely will require higher interest rates",
-        "handle": "CNBC",
-        "url": "https://cnb.cx/4AXc1vw",
-        "sentiment": "bullish",
-        "tag": "FED",
-        "time": "לפני 20ש׳"
-      },
       {
         "text": "Could a US recession be looming in 2027? Why did the Bank of England balk at raising interest rates this week? And why did UK Prime Minister Andy Burnham’s 10-year plan rile up royalty? All in this week’s Money Distilled",
         "handle": "Bloomberg News",
         "url": "https://bloom.bg/49q71n0",
         "sentiment": "neutral",
         "tag": "FED",
-        "time": "לפני 1ש׳"
+        "time": "לפני 6ש׳"
       },
       {
         "text": "Efforts to ban the far-right Alternative for Germany gained some traction on Friday as the upper house of parliament approved a motion to examine potentially fraught constitutional options to deal with the party, which h",
@@ -105,15 +97,7 @@
         "url": "https://bloom.bg/4kp5y6x",
         "sentiment": "bullish",
         "tag": "M&A",
-        "time": "לפני 12ש׳"
-      },
-      {
-        "text": "The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’? The Fed is rethinking how it signals interest rates. What could replace the ‘dot plot’?",
-        "handle": "CNBC",
-        "url": "https://cnb.cx/4u93PWn",
-        "sentiment": "neutral",
-        "tag": "FED",
-        "time": "לפני 20ש׳"
+        "time": "לפני 17ש׳"
       },
       {
         "text": "US Treasury lifts sanctions on six companies and nine tankers reut.rs/4BHrlMA US Treasury lifts sanctions on six companies and nine tankers",
@@ -121,14 +105,6 @@
         "url": "https://reut.rs/4BHrlMA",
         "sentiment": "neutral",
         "tag": "MACRO",
-        "time": "לפני 2ש׳"
-      },
-      {
-        "text": "Diagonal Therapeutics files for US IPO, adding to wave of biotech listings reut.rs/4jVRHDv Diagonal Therapeutics files for US IPO, adding to wave of biotech listings",
-        "handle": "Reuters",
-        "url": "https://reut.rs/4jVRHDv",
-        "sentiment": "neutral",
-        "tag": "NEWS",
         "time": "לפני 7ש׳"
       },
       {
@@ -137,7 +113,7 @@
         "url": "https://on.wsj.com/4AUvltb",
         "sentiment": "neutral",
         "tag": "M&A",
-        "time": "לפני 9ש׳"
+        "time": "לפני 14ש׳"
       },
       {
         "text": "Tidings from ‘A Christmas Carol’ for the IPO market ft.trib.al/cHwiRVw | opinion Tidings from ‘A Christmas Carol’ for the IPO market",
@@ -145,7 +121,31 @@
         "url": "https://ft.trib.al/cHwiRVw",
         "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 5ש׳"
+        "time": "לפני 10ש׳"
+      },
+      {
+        "text": "'Avengers: Doomsday' puts CEO Josh D'Amaro's 'One Disney' strategy in focus 'Avengers: Doomsday' puts CEO Josh D'Amaro's 'One Disney' strategy in focus",
+        "handle": "CNBC",
+        "url": "https://cnb.cx/4u8Dl7m",
+        "sentiment": "bearish",
+        "tag": "NEWS",
+        "time": "לפני 4ש׳"
+      },
+      {
+        "text": "These stocks were the S&P 500, Nasdaq and Dow's top market movers for the day — December 18, 2026. 📈📉",
+        "handle": "CNBC",
+        "url": "https://bsky.app/profile/cnbc.com/post/3n4y4wfvxci2d",
+        "sentiment": "neutral",
+        "tag": "NEWS",
+        "time": "לפני 17ש׳"
+      },
+      {
+        "text": "In recent weeks, a number of major retailers stopped selling some stuffed toys, dolls, action figures and robots equipped with artificial intelligence chatbots. Major US retailers pull AI chatbot toys after consumer test",
+        "handle": "The Associated Press",
+        "url": "https://bit.ly/4u4Wbw5",
+        "sentiment": "neutral",
+        "tag": "FED",
+        "time": "לפני 20ש׳"
       }
     ]
   },
