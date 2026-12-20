@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T08:35:27.536084+00:00",
+  "generated_at": "2026-12-20T15:03:36.206392+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -66,30 +66,38 @@
     ]
   },
   "x_synthesis": {
-    "total": 57,
+    "total": 64,
     "sentiment": {
       "bullish": {
-        "count": 10,
-        "pct": 18
+        "count": 18,
+        "pct": 28
       },
       "bearish": {
-        "count": 7,
+        "count": 8,
         "pct": 12
       },
       "neutral": {
-        "count": 40,
-        "pct": 70
+        "count": 38,
+        "pct": 59
       }
     },
     "top_tickers": [],
     "top_tweets": [
       {
-        "text": "Could a US recession be looming in 2027? Why did the Bank of England balk at raising interest rates this week? And why did UK Prime Minister Andy Burnham’s 10-year plan rile up royalty? All in this week’s Money Distilled",
-        "handle": "Bloomberg News",
-        "url": "https://bloom.bg/49q71n0",
+        "text": "Implan estimates fewer entry-level hires in AI-exposed fields could reduce U.S. GDP by about $11 billion a year. Lost entry-level jobs from AI could cost U.S. economy $11 billion per year, report says",
+        "handle": "CNBC",
+        "url": "https://cnb.cx/49zViCk",
         "sentiment": "neutral",
-        "tag": "FED",
-        "time": "לפני 22ש׳"
+        "tag": "MACRO",
+        "time": "לפני 4ש׳"
+      },
+      {
+        "text": "Moderna’s surge shows hope in the cancer fight ft.trib.al/jXqpmEn | opinion Moderna’s surge shows hope in the cancer fight",
+        "handle": "Financial Times",
+        "url": "https://ft.trib.al/jXqpmEn",
+        "sentiment": "bullish",
+        "tag": "NEWS",
+        "time": "לפני 1ש׳"
       },
       {
         "text": "The US and Canada are barreling toward a potential tariff escalation in January, as the White House stays largely silent on whether it will proceed with President Donald Trump’s threat to slap 50% tariffs on Canadian car",
@@ -97,7 +105,15 @@
         "url": "https://bloom.bg/4BDnDne",
         "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 15ש׳"
+        "time": "לפני 21ש׳"
+      },
+      {
+        "text": "The Chrysler Building is getting a $100 million glow-up under its new owner, with hopes that soaring demand for office space restores the building's glory. Surging demand for office space gives new life to the Chrysler B",
+        "handle": "CNBC",
+        "url": "https://cnb.cx/4a6FI1d",
+        "sentiment": "bullish",
+        "tag": "NEWS",
+        "time": "לפני 3ד׳"
       },
       {
         "text": "Shipowners look to Indian ports for safety as Iran steps up attacks ft.trib.al/3CVpDji Shipowners look to Indian ports for safety as Iran steps up attacks",
@@ -105,47 +121,31 @@
         "url": "https://ft.trib.al/3CVpDji",
         "sentiment": "neutral",
         "tag": "EARNINGS",
-        "time": "לפני 2ש׳"
+        "time": "לפני 9ש׳"
       },
       {
-        "text": "'Avengers: Doomsday' puts CEO Josh D'Amaro's 'One Disney' strategy in focus 'Avengers: Doomsday' puts CEO Josh D'Amaro's 'One Disney' strategy in focus",
-        "handle": "CNBC",
-        "url": "https://cnb.cx/4u8Dl7m",
+        "text": "Coach Ben Johnson put his trust in the Chicago Bears' defenders to make a stop. Bears come up short as onside kickoff gamble fails in 34-28 loss to the Bills",
+        "handle": "The Associated Press",
+        "url": "https://bit.ly/4BHwSTg",
         "sentiment": "bearish",
         "tag": "NEWS",
-        "time": "לפני 20ש׳"
+        "time": "לפני 3ד׳"
       },
       {
-        "text": "Here's how quantum computers could break some of today's encryption and why AI discoveries are prompting companies to upgrade their digital defenses. Quantumania: How quantum computers work and why they could threaten di",
-        "handle": "CNBC",
-        "url": "https://cnb.cx/4D3sCz4",
-        "sentiment": "bullish",
-        "tag": "TECH",
-        "time": "לפני 5ש׳"
-      },
-      {
-        "text": "Feel like you’ve been waiting a long time to get your medical results back? Get used to it. America has a shortage of radiologists. That, combined with an increase in scans, means wait times are getting longer. Read more",
-        "handle": "The Wall Street Journal",
-        "url": "https://bsky.app/profile/wsj.com/post/3n52w5rv74p2w",
-        "sentiment": "bullish",
-        "tag": "NEWS",
-        "time": "לפני 6ש׳"
-      },
-      {
-        "text": "Europe warned of threat to tax revenues from AI revolution ft.trib.al/y06ylC7 Europe warned of threat to tax revenues from AI revolution",
-        "handle": "Financial Times",
-        "url": "https://ft.trib.al/y06ylC7",
-        "sentiment": "neutral",
-        "tag": "EARNINGS",
-        "time": "לפני 7ד׳"
-      },
-      {
-        "text": "The Senate approved a short-term renewal of a divisive national security surveillance tool, known as FISA, sending a bill authorizing the program that supporters say is vital to preventing terrorism and catching spies to",
-        "handle": "The Associated Press",
-        "url": "https://bit.ly/4jPOgzs",
+        "text": "One killed, three injured after Hezbollah rally in Beirut, security officials say reut.rs/3XWV31B One killed, three injured after Hezbollah rally in Beirut, security officials say",
+        "handle": "Reuters",
+        "url": "https://reut.rs/3XWV31B",
         "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 6ד׳"
+        "time": "לפני 2ד׳"
+      },
+      {
+        "text": "Alphabet pays $362 million in EU tax outside Ireland despite $100 billion in European sales reut.rs/4u7gUzx Alphabet pays $362 million in EU tax outside Ireland despite $100 billion in European sales",
+        "handle": "Reuters",
+        "url": "https://reut.rs/4u7gUzx",
+        "sentiment": "neutral",
+        "tag": "NEWS",
+        "time": "לפני 38ד׳"
       }
     ]
   },
