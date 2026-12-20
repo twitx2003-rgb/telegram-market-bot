@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T23:16:47.008988+00:00",
+  "generated_at": "2026-12-20T02:08:12.130202+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -66,19 +66,19 @@
     ]
   },
   "x_synthesis": {
-    "total": 63,
+    "total": 59,
     "sentiment": {
       "bullish": {
-        "count": 7,
-        "pct": 11
+        "count": 8,
+        "pct": 14
       },
       "bearish": {
-        "count": 8,
-        "pct": 13
+        "count": 7,
+        "pct": 12
       },
       "neutral": {
-        "count": 48,
-        "pct": 76
+        "count": 44,
+        "pct": 75
       }
     },
     "top_tickers": [],
@@ -89,15 +89,15 @@
         "url": "https://bloom.bg/49q71n0",
         "sentiment": "neutral",
         "tag": "FED",
-        "time": "לפני 13ש׳"
+        "time": "לפני 16ש׳"
       },
       {
-        "text": "Efforts to ban the far-right Alternative for Germany gained some traction on Friday as the upper house of parliament approved a motion to examine potentially fraught constitutional options to deal with the party, which h",
+        "text": "The US and Canada are barreling toward a potential tariff escalation in January, as the White House stays largely silent on whether it will proceed with President Donald Trump’s threat to slap 50% tariffs on Canadian car",
         "handle": "Bloomberg News",
-        "url": "https://bloom.bg/4kp5y6x",
-        "sentiment": "bullish",
-        "tag": "M&A",
-        "time": "לפני 23ש׳"
+        "url": "https://bloom.bg/4BDnDne",
+        "sentiment": "neutral",
+        "tag": "NEWS",
+        "time": "לפני 8ש׳"
       },
       {
         "text": "Business is booming at Marex Group, a brokerage led by former Lehman Brothers executives, fueled by a string of acquisitions and a penchant for risk that’s turning heads on Wall Street. The Risk-Loving Lehman Alums Takin",
@@ -105,7 +105,7 @@
         "url": "https://on.wsj.com/4AUvltb",
         "sentiment": "neutral",
         "tag": "M&A",
-        "time": "לפני 21ש׳"
+        "time": "לפני 23ש׳"
       },
       {
         "text": "Tidings from ‘A Christmas Carol’ for the IPO market ft.trib.al/cHwiRVw | opinion Tidings from ‘A Christmas Carol’ for the IPO market",
@@ -113,7 +113,7 @@
         "url": "https://ft.trib.al/cHwiRVw",
         "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 16ש׳"
+        "time": "לפני 19ש׳"
       },
       {
         "text": "'Avengers: Doomsday' puts CEO Josh D'Amaro's 'One Disney' strategy in focus 'Avengers: Doomsday' puts CEO Josh D'Amaro's 'One Disney' strategy in focus",
@@ -121,31 +121,31 @@
         "url": "https://cnb.cx/4u8Dl7m",
         "sentiment": "bearish",
         "tag": "NEWS",
-        "time": "לפני 11ש׳"
+        "time": "לפני 14ש׳"
       },
       {
-        "text": "These stocks were the S&P 500, Nasdaq and Dow's top market movers for the day — December 18, 2026. 📈📉",
+        "text": "CNBC's All-America Economic Survey found voter approval of Trump's handling of inflation and the cost of living fell to a record low. Trump's approval rating on inflation just hit a new all-time low, CNBC survey shows",
         "handle": "CNBC",
-        "url": "https://bsky.app/profile/cnbc.com/post/3n4y4wfvxci2d",
-        "sentiment": "neutral",
-        "tag": "NEWS",
-        "time": "לפני 23ש׳"
+        "url": "https://cnb.cx/49P5rvf",
+        "sentiment": "bearish",
+        "tag": "MACRO",
+        "time": "לפני 7ש׳"
       },
       {
-        "text": "Vice President JD Vance fought through boos and heckles on Saturday at Turning Point USA’s annual convention as he acknowledged young conservatives’ disappointment but dismissed his critics as “a few ankle biters.” Vance",
+        "text": "Feel like you’ve been waiting a long time to get your medical results back? Get used to it. America has a shortage of radiologists. That, combined with an increase in scans, means wait times are getting longer. Read more",
+        "handle": "The Wall Street Journal",
+        "url": "https://bsky.app/profile/wsj.com/post/3n52w5rv74p2w",
+        "sentiment": "bullish",
+        "tag": "NEWS",
+        "time": "לפני 13ד׳"
+      },
+      {
+        "text": "Arch Manning passed for three touchdowns to Ryan Wingo, and Derek Cooper ran for 143 yards and a long score to lead Texas to a 44-18 win over Boise State on Saturday in the first round of the College Football Playoff. Ma",
         "handle": "The Associated Press",
-        "url": "https://bit.ly/4lYz5oL",
-        "sentiment": "neutral",
+        "url": "https://bit.ly/4BHPRx4",
+        "sentiment": "bullish",
         "tag": "NEWS",
         "time": "לפני 1ש׳"
-      },
-      {
-        "text": "AP’s Mark Kennedy has a plea for the Avengers in his review of their latest outing: “Stop assembling”. Movie Review: A plea for the Avengers to stop assembling after the overstuffed 'Doomsday'",
-        "handle": "The Associated Press",
-        "url": "https://bit.ly/4BKhQMM",
-        "sentiment": "neutral",
-        "tag": "FED",
-        "time": "לפני 3ש׳"
       }
     ]
   },
