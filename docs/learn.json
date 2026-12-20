@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T19:27:41.099793+00:00",
+  "generated_at": "2026-12-20T22:40:57.599737+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -66,19 +66,19 @@
     ]
   },
   "x_synthesis": {
-    "total": 66,
+    "total": 63,
     "sentiment": {
       "bullish": {
-        "count": 21,
+        "count": 20,
         "pct": 32
       },
       "bearish": {
-        "count": 8,
-        "pct": 12
+        "count": 9,
+        "pct": 14
       },
       "neutral": {
-        "count": 37,
-        "pct": 56
+        "count": 34,
+        "pct": 54
       }
     },
     "top_tickers": [],
@@ -89,7 +89,7 @@
         "url": "https://cnb.cx/49zViCk",
         "sentiment": "neutral",
         "tag": "MACRO",
-        "time": "לפני 8ש׳"
+        "time": "לפני 11ש׳"
       },
       {
         "text": "Moderna’s surge shows hope in the cancer fight ft.trib.al/jXqpmEn | opinion Moderna’s surge shows hope in the cancer fight",
@@ -97,7 +97,7 @@
         "url": "https://ft.trib.al/jXqpmEn",
         "sentiment": "bullish",
         "tag": "NEWS",
-        "time": "לפני 6ש׳"
+        "time": "לפני 9ש׳"
       },
       {
         "text": "AC Milan defender Gila ruled out for rest of season after knee surgery reut.rs/4AE6pFw AC Milan defender Gila ruled out for rest of season after knee surgery",
@@ -105,7 +105,7 @@
         "url": "https://reut.rs/4AE6pFw",
         "sentiment": "bullish",
         "tag": "NEWS",
-        "time": "לפני 2ש׳"
+        "time": "לפני 6ש׳"
       },
       {
         "text": "The Chrysler Building is getting a $100 million glow-up under its new owner, with hopes that soaring demand for office space restores the building's glory. Surging demand for office space gives new life to the Chrysler B",
@@ -113,7 +113,7 @@
         "url": "https://cnb.cx/4a6FI1d",
         "sentiment": "bullish",
         "tag": "NEWS",
-        "time": "לפני 4ש׳"
+        "time": "לפני 7ש׳"
       },
       {
         "text": "Shipowners look to Indian ports for safety as Iran steps up attacks ft.trib.al/3CVpDji Shipowners look to Indian ports for safety as Iran steps up attacks",
@@ -121,7 +121,15 @@
         "url": "https://ft.trib.al/3CVpDji",
         "sentiment": "neutral",
         "tag": "EARNINGS",
-        "time": "לפני 13ש׳"
+        "time": "לפני 16ש׳"
+      },
+      {
+        "text": "The combined income of all US workers has fallen below 50% of GDP for the first time since 1929, per Common Dreams.",
+        "handle": "Unusual Whales",
+        "url": "https://bsky.app/profile/unusualwhales.bsky.social/post/3n54t3p2yok2w",
+        "sentiment": "neutral",
+        "tag": "MACRO",
+        "time": "לפני 2ש׳"
       },
       {
         "text": "Coach Ben Johnson put his trust in the Chicago Bears' defenders to make a stop. Bears come up short as onside kickoff gamble fails in 34-28 loss to the Bills",
@@ -129,7 +137,7 @@
         "url": "https://bit.ly/4BHwSTg",
         "sentiment": "bearish",
         "tag": "NEWS",
-        "time": "לפני 4ש׳"
+        "time": "לפני 7ש׳"
       },
       {
         "text": "One killed, three injured after Hezbollah rally in Beirut, security officials say reut.rs/3XWV31B One killed, three injured after Hezbollah rally in Beirut, security officials say",
@@ -137,15 +145,7 @@
         "url": "https://reut.rs/3XWV31B",
         "sentiment": "neutral",
         "tag": "NEWS",
-        "time": "לפני 4ש׳"
-      },
-      {
-        "text": "Heating oil bills this winter are likely to be higher than ever, another fallout of the Iran war. A federal program aimed at helping lower-income people pay their bills is operating with less money, even as more people a",
-        "handle": "Bloomberg News",
-        "url": "https://bsky.app/profile/bloomberg.com/post/3n54nraytve2q",
-        "sentiment": "bullish",
-        "tag": "ENERGY",
-        "time": "לפני 57ד׳"
+        "time": "לפני 7ש׳"
       }
     ]
   },
