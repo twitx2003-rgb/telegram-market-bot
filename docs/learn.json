@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T22:40:57.599737+00:00",
+  "generated_at": "2026-12-21T01:50:36.509729+00:00",
   "micha": {
     "channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
     "handle": "@Micha.Stocks",
@@ -66,18 +66,18 @@
     ]
   },
   "x_synthesis": {
-    "total": 63,
+    "total": 68,
     "sentiment": {
       "bullish": {
         "count": 20,
-        "pct": 32
+        "pct": 29
       },
       "bearish": {
-        "count": 9,
-        "pct": 14
+        "count": 11,
+        "pct": 16
       },
       "neutral": {
-        "count": 34,
+        "count": 37,
         "pct": 54
       }
     },
@@ -89,7 +89,7 @@
         "url": "https://cnb.cx/49zViCk",
         "sentiment": "neutral",
         "tag": "MACRO",
-        "time": "לפני 11ש׳"
+        "time": "לפני 14ש׳"
       },
       {
         "text": "Moderna’s surge shows hope in the cancer fight ft.trib.al/jXqpmEn | opinion Moderna’s surge shows hope in the cancer fight",
@@ -97,15 +97,23 @@
         "url": "https://ft.trib.al/jXqpmEn",
         "sentiment": "bullish",
         "tag": "NEWS",
-        "time": "לפני 9ש׳"
+        "time": "לפני 12ש׳"
       },
       {
-        "text": "AC Milan defender Gila ruled out for rest of season after knee surgery reut.rs/4AE6pFw AC Milan defender Gila ruled out for rest of season after knee surgery",
+        "text": "MC Alger fan dead, 20 injured in bus crash after CL game in Tunisia reut.rs/4AysPIc MC Alger fan dead, 20 injured in bus crash after CL game in Tunisia",
         "handle": "Reuters",
-        "url": "https://reut.rs/4AE6pFw",
-        "sentiment": "bullish",
+        "url": "https://reut.rs/4AysPIc",
+        "sentiment": "bearish",
         "tag": "NEWS",
-        "time": "לפני 6ש׳"
+        "time": "לפני 2ש׳"
+      },
+      {
+        "text": "Pernod Ricard India confidentially files for IPO reut.rs/4AZsIq9 Pernod Ricard India confidentially files for IPO",
+        "handle": "Reuters",
+        "url": "https://reut.rs/4AZsIq9",
+        "sentiment": "neutral",
+        "tag": "NEWS",
+        "time": "לפני 2ש׳"
       },
       {
         "text": "The Chrysler Building is getting a $100 million glow-up under its new owner, with hopes that soaring demand for office space restores the building's glory. Surging demand for office space gives new life to the Chrysler B",
@@ -113,7 +121,7 @@
         "url": "https://cnb.cx/4a6FI1d",
         "sentiment": "bullish",
         "tag": "NEWS",
-        "time": "לפני 7ש׳"
+        "time": "לפני 10ש׳"
       },
       {
         "text": "Shipowners look to Indian ports for safety as Iran steps up attacks ft.trib.al/3CVpDji Shipowners look to Indian ports for safety as Iran steps up attacks",
@@ -121,7 +129,15 @@
         "url": "https://ft.trib.al/3CVpDji",
         "sentiment": "neutral",
         "tag": "EARNINGS",
-        "time": "לפני 16ש׳"
+        "time": "לפני 20ש׳"
+      },
+      {
+        "text": "Black women are experiencing the highest long-term unemployment rates among women. Brutal job market hits Black women hardest, with long-term unemployment soaring",
+        "handle": "The Associated Press",
+        "url": "https://bit.ly/3VLuImB",
+        "sentiment": "bullish",
+        "tag": "MACRO",
+        "time": "לפני 2ש׳"
       },
       {
         "text": "The combined income of all US workers has fallen below 50% of GDP for the first time since 1929, per Common Dreams.",
@@ -129,23 +145,7 @@
         "url": "https://bsky.app/profile/unusualwhales.bsky.social/post/3n54t3p2yok2w",
         "sentiment": "neutral",
         "tag": "MACRO",
-        "time": "לפני 2ש׳"
-      },
-      {
-        "text": "Coach Ben Johnson put his trust in the Chicago Bears' defenders to make a stop. Bears come up short as onside kickoff gamble fails in 34-28 loss to the Bills",
-        "handle": "The Associated Press",
-        "url": "https://bit.ly/4BHwSTg",
-        "sentiment": "bearish",
-        "tag": "NEWS",
-        "time": "לפני 7ש׳"
-      },
-      {
-        "text": "One killed, three injured after Hezbollah rally in Beirut, security officials say reut.rs/3XWV31B One killed, three injured after Hezbollah rally in Beirut, security officials say",
-        "handle": "Reuters",
-        "url": "https://reut.rs/3XWV31B",
-        "sentiment": "neutral",
-        "tag": "NEWS",
-        "time": "לפני 7ש׳"
+        "time": "לפני 5ש׳"
       }
     ]
   },
