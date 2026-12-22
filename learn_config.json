@@ -1,8 +1,0 @@
-{
-  "youtube": {
-    "handle": "@Micha.Stocks",
-    "fallback_channel_id": "UCSxjNbPriyBh9RNl_QNSAtw",
-    "max_videos": 3,
-    "transcript_languages": ["iw", "he", "en"]
-  }
-}
